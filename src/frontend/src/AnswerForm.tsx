@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
 import { answerForm, getId, viewForm } from "./formEndpoints";
-import { Answer, Form, Question } from "./types";
+import { Answer, Form, Question, SurveySummary } from "./types";
 import QuestionField from "./surveyComponents/QuestionField";
 import { checkAnswer, convertMCIndexToMCString, convertMCStringToMCIndex, Response } from "./surveyComponents/componentTypes";
+import DiscoveryTable from "./otherComponents/DiscoveryTable";
 
 export default function ViewForm() {
     const [id, setId] = useState('');
@@ -16,6 +17,9 @@ export default function ViewForm() {
     const [name, setName] = useState("");
     const [questions, setQuestions] = useState<Question[]>([]);
     const [answers, setAnswers] = useState<Answer[]>([]);
+
+    const [pageNumber, setPageNumber] = useState(1);
+    const [discoveryData, setDiscoveryData] = useState<SurveySummary[]>([]);
 
     async function getForm() {
         try {
@@ -38,6 +42,14 @@ export default function ViewForm() {
     function updateAnswer(index: number, update: Response) {
         if (update === undefined) return;
         setAnswers(old => old.map((a, i) => i === index ? {...a, response: update} : a))
+    }
+
+    function tableLoad() {
+
+    }
+
+    function onPageChange(pageNum: number) {
+        setPageNumber(pageNum)
     }
 
     async function submitAnswer() {
@@ -131,6 +143,8 @@ export default function ViewForm() {
         ) : (
             <div className="formNameContainer">
                 <h1>View Forms</h1>
+                <DiscoveryTable pageSize={10} onLoad={tableLoad} onPageChange={onPageChange} data={discoveryData} ></DiscoveryTable>
+                
                 <p className="questionNumber">Please enter an id.</p>
                 <label>
                     ID
