@@ -3,6 +3,8 @@ import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartUtils;
 import org.jfree.chart.JFreeChart;
 import org.jfree.data.general.DefaultPieDataset;
+import org.springframework.stereotype.Component;
+import sysc4806.project.FeatureToggling.MultipleChoiceChart;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
 import sysc4806.project.survey.questions.MultipleChoiceQuestion;
@@ -13,17 +15,19 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * Renders a pie chart representation of the responses for
  * choice-style questions.
  */
-public class PieChartGenerator extends ChartGenerator{
+@Component("pieChart")
+public class PieChartGenerator extends ChartGenerator implements MultipleChoiceChart {
 
-    private String title;
-    private final DefaultPieDataset<String> dataset;
-    private final SurveyRepository surveyRepository;
+    protected String title;
+    protected final DefaultPieDataset<String> dataset;
+    protected final SurveyRepository surveyRepository;
 
     public PieChartGenerator(SurveyRepository surveyRepository) {
         this.surveyRepository = surveyRepository;
@@ -35,7 +39,8 @@ public class PieChartGenerator extends ChartGenerator{
      * Analyzes information from question entry in survey repo to
      * extract pie chart title and frequencies.
      */
-    private void extractChartDetails(Integer surveyId, Integer questionId) {
+    protected void extractChartDetails(Integer surveyId, Integer questionId) {
+        dataset.clear();
 
         // Query survey repo for survey of interest
         Survey survey = surveyRepository.findById(surveyId)
@@ -51,8 +56,17 @@ public class PieChartGenerator extends ChartGenerator{
             // Count instances of each response
             ArrayList<MultipleChoiceResponse> responses =  new ArrayList<>(multipleChoiceQuestion.getResponses());
             HashMap<String, Integer> responseCount = new HashMap<>();
-            for (MultipleChoiceResponse r : responses) {
-                responseCount.put(r.getResponse().toString(), responseCount.getOrDefault(r.getResponse(), 0) + 1);
+            List<String> choices = multipleChoiceQuestion.getChoices();
+            int[] counts = new int[choices.size()];
+            for (MultipleChoiceResponse r : multipleChoiceQuestion.getResponses()) {
+                for (Integer index : r.getResponse()) {
+                    if (index != null && index >= 0 && index < counts.length) {
+                        counts[index]++;
+                    }
+                }
+            }
+            for (int i = 0; i < choices.size(); i++) {
+                this.dataset.setValue(choices.get(i), counts[i]);
             }
 
             // Add responses and corresponding counts to dataset
@@ -94,7 +108,6 @@ public class PieChartGenerator extends ChartGenerator{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
         return output.toByteArray();
     }
 

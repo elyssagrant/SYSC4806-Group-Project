@@ -1,9 +1,9 @@
 package sysc4806.project.survey.responses;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 public class MultipleChoiceResponse implements Response{
@@ -15,7 +15,8 @@ public class MultipleChoiceResponse implements Response{
     /**
      * Integer corresponding to the bullet point picked from the MCQ question. Uses 0-based indexing.
      */
-    private Integer response;
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<Integer> response;
 
     //Using default constructor
 
@@ -40,7 +41,7 @@ public class MultipleChoiceResponse implements Response{
      * Returns the response picked.
      * @return An integer corresponding to the bullet point selected (0-based indexing)
      */
-    public Integer getResponse() {
+    public List<Integer> getResponse() {
         return response;
     }
 
@@ -48,7 +49,7 @@ public class MultipleChoiceResponse implements Response{
      * Sets the stored response.
      * @param response The new bullet point selected.
      */
-    public void setResponse(Integer response) {
+    public void setResponse(List<Integer> response) {
         this.response = response;
     }
 }

@@ -3,6 +3,8 @@ package sysc4806.project.survey.questions;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Component;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -10,14 +12,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
-import org.springframework.stereotype.Component;
-import sysc4806.project.survey.responses.NumberRangeResponse;
 import sysc4806.project.FeatureToggling.NumberRangeToggle;
-
-@Component("originalNumberRange")
+import sysc4806.project.survey.responses.NumberRangeResponse;
 @Entity
-public class NumberRangeQuestion extends Question implements NumberRangeToggle{
-
+public class NumberRangeQuestion extends Question {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "response_id")
@@ -29,26 +27,28 @@ public class NumberRangeQuestion extends Question implements NumberRangeToggle{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private Integer lowerBound;
-    private Integer upperBound;
+    private Double lowerBound;
+    private Double upperBound;
+
+    private boolean toggle = false;
 
     //*** Constructors ***
 
     public NumberRangeQuestion(){
         responses = new ArrayList<>();
-        lowerBound = 0;
-        upperBound = 0;
+        lowerBound = 0.0;
+        upperBound = 0.0;
         questionText = "";
     }
 
     public NumberRangeQuestion(String questionText){
         responses = new ArrayList<>();
-        lowerBound = 0;
-        upperBound = 0;
+        lowerBound = 0.0;
+        upperBound = 0.0;
         this.questionText = questionText;
     }
 
-    public NumberRangeQuestion(String questionText, int upperBound, int lowerBound) {
+    public NumberRangeQuestion(String questionText, double upperBound, double lowerBound) {
         this.lowerBound = lowerBound;
         this.upperBound = upperBound;
         this.questionText = questionText;
@@ -64,17 +64,20 @@ public class NumberRangeQuestion extends Question implements NumberRangeToggle{
         return responses;
     }
 
-    public Integer getLowerBound(){
+    public Double getLowerBound(){
         return lowerBound;
     }
 
-    public Integer getUpperBound(){
+    public Double getUpperBound(){
         return upperBound;
     }
 
     public Integer getId(){
         return this.id;
     }
+
+    public boolean getToggle() {return this.toggle;}
+
 
     // *** Setters ***
 
@@ -90,13 +93,15 @@ public class NumberRangeQuestion extends Question implements NumberRangeToggle{
         this.id = newId;
     }
 
-    public void setUpperBound(Integer newUpperBound){
+    public void setUpperBound(Double newUpperBound){
         this.upperBound = newUpperBound;
     }
 
-    public void setLowerBound(Integer newLowerBound){
+    public void setLowerBound(Double newLowerBound){
         this.lowerBound = newLowerBound;
     }
+
+    public void setToggle(boolean toggle) {this.toggle = toggle;}
 
     // *** Additional Methods ***
 
@@ -104,7 +109,7 @@ public class NumberRangeQuestion extends Question implements NumberRangeToggle{
         responses.add(response);
     }
 
-    public boolean withinRange(Integer number){
+    public boolean withinRange(Double number){
         if (number>=this.lowerBound && number<=this.upperBound){
             return true;
         }
@@ -119,10 +124,5 @@ public class NumberRangeQuestion extends Question implements NumberRangeToggle{
         this.setQuestionText(nr.getQuestionText());
         this.setLowerBound(nr.getLowerBound());
         this.setUpperBound(nr.getUpperBound());
-    }
-
-    @Override
-    public void execute() {
-
     }
 }

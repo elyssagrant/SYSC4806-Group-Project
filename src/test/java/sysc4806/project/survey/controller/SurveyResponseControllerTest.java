@@ -74,10 +74,10 @@ public class SurveyResponseControllerTest {
         response1.setResponse("John");
         MultipleChoiceResponse response2 = new MultipleChoiceResponse();
         response2.setId(2);
-        response2.setResponse(1);
+        response2.setResponse(List.of(1));
         NumberRangeResponse response3 = new NumberRangeResponse();
         response3.setId(3);
-        response3.setResponse(3);
+        response3.setResponse(3.0);
 
         SurveyResponseController.ResponseRecord responseRecord = new
                 SurveyResponseController.ResponseRecord(1,
@@ -97,8 +97,8 @@ public class SurveyResponseControllerTest {
         TextQuestion question1 = new TextQuestion("What is your name?");
         MultipleChoiceQuestion question2 = new MultipleChoiceQuestion("What is your favourite colour?");
         NumberRangeQuestion question3 = new NumberRangeQuestion("What is the air speed velocity of an unladen swallow?");
-        question3.setLowerBound(0);
-        question3.setUpperBound(5);
+        question3.setLowerBound(0.0);
+        question3.setUpperBound(5.0);
         ArrayList<String> choices = new ArrayList<>();
         choices.add("Arthur");
         choices.add("Robin");

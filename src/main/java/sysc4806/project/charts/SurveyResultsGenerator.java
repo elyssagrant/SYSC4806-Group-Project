@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
+import sysc4806.project.FeatureToggling.MultipleChoiceChart;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
 import sysc4806.project.survey.questions.*;
@@ -16,12 +18,18 @@ import sysc4806.project.survey.responses.TextResponse;
  * about the question along with the results of that question.
  */
 @Service
+
 public class SurveyResultsGenerator {
 
     private final SurveyRepository surveyRepository;
+    private final MultipleChoiceChart multipleChoiceChart;
 
-    public SurveyResultsGenerator(SurveyRepository surveyRepository) {
+    public SurveyResultsGenerator(
+            SurveyRepository surveyRepository,
+            @Qualifier("pieChart") MultipleChoiceChart multipleChoiceChart
+    ) {
         this.surveyRepository = surveyRepository;
+        this.multipleChoiceChart = multipleChoiceChart;
     }
 
     /**
@@ -47,7 +55,7 @@ public class SurveyResultsGenerator {
 
                 // multiple choice questions
             } else if (q instanceof MultipleChoiceQuestion mcq) {
-                byte[] chart = new PieChartGenerator(surveyRepository).generateChart(surveyId, mcq.getId());
+                byte[] chart = multipleChoiceChart.generateChart(surveyId, mcq.getId());
                 results.add(new QuestionResult(mcq.getId(), "MultipleChoice", mcq.getQuestionText(), Base64.getEncoder().encodeToString(chart), null));
 
                 // test questions

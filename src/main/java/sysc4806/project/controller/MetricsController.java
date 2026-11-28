@@ -16,21 +16,19 @@ import java.util.List;
 public class MetricsController {
 
     // Survey repository for database access
-    private final SurveyRepository surveyRepo;
+    private final SurveyResultsGenerator surveyResultGenerator;
 
 
     // Constructor and initialize survey repository
-    public MetricsController(SurveyRepository surveyRepo) {
-        this.surveyRepo = surveyRepo;
+    public MetricsController(SurveyResultsGenerator surveyResultGenerator) {
+        this.surveyResultGenerator = surveyResultGenerator;
     }
 
     @GetMapping("/{id}/metrics")
     public ResponseEntity<List<QuestionResult>> getMetrics(
             @PathVariable Integer id) {
 
-        SurveyResultsGenerator generator = new SurveyResultsGenerator(this.surveyRepo);
-        List<QuestionResult> response = generator.generateResults(id);
-
+        List<QuestionResult> response = surveyResultGenerator.generateResults(id);
         return ResponseEntity.ok(response);
     }
 }

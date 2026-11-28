@@ -1,59 +1,72 @@
 package sysc4806.project.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.ff4j.FF4j;
 
 @Controller
-@RequestMapping("/{id}")
+@RequestMapping("/toggle")
 public class ToggleController {
-
     @Autowired
     private final FF4j ff4j;
 
-
     public ToggleController(FF4j ff4j) {
         this.ff4j = ff4j;
-
     }
 
+    public record ToggleStates(boolean multipleChoice, boolean numberRange, boolean barChart) {}
 
-    @PostMapping("/multipleChoice/toggle")
-    public boolean toggleMultipleChoice() {
-
+    @PostMapping("/multipleChoice")
+    public ResponseEntity<Boolean> toggleMultipleChoice() {
         if (ff4j.getFeature("multipleChoice").isEnable()) {
-            ff4j.disable("numberRange");
+            ff4j.disable("multipleChoice");
         } else {
-            ff4j.enable("numberRange");
+            ff4j.enable("multipleChoice");
         }
 
-        return ff4j.getFeature("numberRange").isEnable();
+        if (ff4j.getFeature("multipleChoice").isEnable()) {
+            return ResponseEntity.accepted().body(true);
+        }
+        return ResponseEntity.accepted().body(false);
     }
 
-    @PostMapping("/numberRange/toggle")
-    public boolean toggleNumberRange() {
-
+    @PostMapping("/numberRange")
+    public ResponseEntity<Boolean> toggleNumberRange() {
         if (ff4j.getFeature("numberRange").isEnable()) {
             ff4j.disable("numberRange");
         } else {
             ff4j.enable("numberRange");
         }
 
-        return ff4j.getFeature("numberRange").isEnable();
+        if (ff4j.getFeature("numberRange").isEnable()) {
+            return ResponseEntity.accepted().body(true);
+        }
+        return ResponseEntity.accepted().body(false);
     }
 
-    @PostMapping("/text/toggle")
-    public boolean textToggle() {
-
-        if (ff4j.getFeature("text").isEnable()) {
-            ff4j.disable("text");
+    @PostMapping("/barchart")
+    public ResponseEntity<Boolean> toggleBarChart() {
+        if (ff4j.getFeature("multipleChoiceChart").isEnable()) {
+            ff4j.disable("multipleChoiceChart");
         } else {
-            ff4j.enable("text");
+            ff4j.enable("multipleChoiceChart");
         }
 
-        return ff4j.getFeature("text").isEnable();
+        if (ff4j.getFeature("multipleChoiceChart").isEnable()) {
+            return ResponseEntity.accepted().body(true);
+        }
+        return ResponseEntity.accepted().body(false);
     }
 
-
+    @GetMapping
+    public ResponseEntity<ToggleStates> toggleChart() {
+        ToggleStates body = new ToggleStates(
+                ff4j.getFeature("multipleChoice").isEnable(),
+                ff4j.getFeature("numberRange").isEnable(),
+                ff4j.getFeature("multipleChoiceChart").isEnable()
+        );
+        return ResponseEntity.ok(body);
+    }
 }

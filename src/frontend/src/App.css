@@ -21,6 +21,20 @@ body {
   padding-bottom: 5px;
 }
 
+.tab-toggle {
+  margin: 0;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  background-color: green;
+}
+
+.tab-toggle:hover {
+  z-index: 1;
+  filter: brightness(0.90);
+}
+
 .tab:hover {
   z-index: 1;
   filter: brightness(0.90);

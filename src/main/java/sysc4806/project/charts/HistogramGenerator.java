@@ -40,21 +40,21 @@ public class HistogramGenerator extends ChartGenerator {
      * @param max The upper bound of the total range
      * @return a list of sub-ranges as int arrays in the format {lower sub-bound, upper sub-bound}
      */
-    public ArrayList<int[]> getSubRanges(int min, int max) {
-        ArrayList<int[]> subRanges = new ArrayList<int[]>();
-        int subRangeSize = (max - min + 1) / NUM_CATEGORIES;
-        int remainder = (max - min + 1) % NUM_CATEGORIES;
+    public ArrayList<double[]> getSubRanges(double min, double max) {
+        ArrayList<double[]> subRanges = new ArrayList<>();
+        double subRangeSize = (max - min + 1) / NUM_CATEGORIES;
+        double remainder = (max - min + 1) % NUM_CATEGORIES;
 
-        int start = min;
+        double start = min;
         for(int i = 0; i < NUM_CATEGORIES; i++) {
-            int end = start + subRangeSize - 1;
+            double end = start + subRangeSize - 1;
 
             if(remainder > 0) {
                 end++;
                 remainder--;
             }
 
-            subRanges.add(new int[] {start, end});
+            subRanges.add(new double[] {start, end});
             start = end + 1;
         }
 
@@ -81,14 +81,14 @@ public class HistogramGenerator extends ChartGenerator {
             this.title = numberRangeQuestion.getQuestionText();
 
             // Break data range into sub-ranges
-            ArrayList<int[]> subRanges = this.getSubRanges(numberRangeQuestion.getLowerBound(),
+            ArrayList<double[]> subRanges = this.getSubRanges(numberRangeQuestion.getLowerBound(),
                     numberRangeQuestion.getUpperBound());
 
             // Add count each response value within each subrange
             ArrayList<NumberRangeResponse> responses = new ArrayList<>(numberRangeQuestion.getResponses());
             ArrayList<Integer> responseCount = new ArrayList<>();
 
-            for (int[] sr : subRanges) {
+            for (double[] sr : subRanges) {
                 int count = 0;
 
                 for (NumberRangeResponse r: responses) {

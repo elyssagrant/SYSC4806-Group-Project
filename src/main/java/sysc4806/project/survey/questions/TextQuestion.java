@@ -12,11 +12,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import org.springframework.stereotype.Component;
 import sysc4806.project.survey.responses.TextResponse;
-import sysc4806.project.FeatureToggling.TextToggle;
 
 @Entity
 @Component("originalText")
-public class TextQuestion extends Question implements TextToggle {
+public class TextQuestion extends Question {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "response_id")
@@ -80,10 +79,5 @@ public class TextQuestion extends Question implements TextToggle {
                     "Expected MultipleChoiceQuestion, got " + question.getClass().getSimpleName());
         }
         this.setQuestionText(t.getQuestionText());
-    }
-
-    @Override
-    public void execute() {
-
     }
 }

@@ -1,11 +1,12 @@
 import { MultipleChoiceQuestion } from '../types';
-import { useId } from 'react'
+import { useEffect, useId } from 'react'
 import { FieldProps } from './componentTypes';
 
 
 export default function MultipleChoiceField( props: FieldProps<MultipleChoiceQuestion>) {
     const { question } = props;
     const groupName = useId();
+
 
     if (props.mode === 'edit') {
         const { onChange } = props;
@@ -54,6 +55,13 @@ export default function MultipleChoiceField( props: FieldProps<MultipleChoiceQue
 
     } else {
         const { value, onAnswer } = props;
+        const selected = Array.isArray(value) ? (value as string[]) : [];
+
+        const toggleChoice = (choice: string) => {
+            onAnswer(selected.includes(choice)
+                ? selected.filter(c => c !== choice)
+                : [...selected, choice]);
+        };
 
         return (
             <div className="formField">
@@ -62,12 +70,11 @@ export default function MultipleChoiceField( props: FieldProps<MultipleChoiceQue
                     <div>
                         <label className="multipleChoiceOption">
                             <input
-                                type="radio"
+                                type={question.toggle ? "checkbox" : "radio"}
                                 name={groupName}
                                 value={choice}
-                                checked={value === choice}
-                                onChange={() => onAnswer(choice)}
-
+                                checked={selected.includes(choice)}
+                                onChange={() => question.toggle ? toggleChoice(choice) : onAnswer([choice])}
                             />
                             {choice}
                         </label>

@@ -3,6 +3,8 @@ package sysc4806.project.survey.responses;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
@@ -32,20 +34,20 @@ public class MultipleChoiceResponseTest {
 
     @Test
     void test_setAndGetResponse() {
-        response1.setResponse(3);
-        response2.setResponse(5);
+        response1.setResponse(List.of(3));
+        response2.setResponse(List.of(5));
 
-        assertEquals(3, response1.getResponse());
-        assertEquals(5, response2.getResponse());
+        assertEquals(List.of(3), response1.getResponse());
+        assertEquals(List.of(5), response2.getResponse());
 
-        response2.setResponse(14);
-        assertEquals(14, response2.getResponse());
+        response2.setResponse(List.of(14));
+        assertEquals(List.of(14), response2.getResponse());
         assertNotEquals(response1.getResponse(), response2.getResponse());
     }
 
     @Test
     void test_idAndResponseDifferent(){
-        response1.setResponse(1);
+        response1.setResponse(List.of(1));
         response1.setId(2);
         assertNotEquals(response1.getId(), response1.getResponse());
     }
