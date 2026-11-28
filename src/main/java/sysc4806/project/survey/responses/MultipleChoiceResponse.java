@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-public class MultipleChoiceResponse implements Response{
+public class MultipleChoiceResponse implements Response {
 
     @Id
     @GeneratedValue

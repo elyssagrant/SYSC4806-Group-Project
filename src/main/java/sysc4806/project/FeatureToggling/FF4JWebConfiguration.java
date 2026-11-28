@@ -20,7 +20,7 @@ public class FF4JWebConfiguration {
 
     @Bean
     public ServletRegistrationBean ff4jDispatcherServletRegistrationBean(FF4jDispatcherServlet ff4jDispatcherServlet) {
-        // Exposes the console at /ff4j-web-console/*
+        // Exposes the console at /ff4j-web-console/
         return new ServletRegistrationBean(ff4jDispatcherServlet, "/ff4j-web-console/*");
     }
 }
