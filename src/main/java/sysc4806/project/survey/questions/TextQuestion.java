@@ -10,9 +10,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import org.springframework.stereotype.Component;
 import sysc4806.project.survey.responses.TextResponse;
 
 @Entity
+@Component("originalText")
 public class TextQuestion extends Question {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)

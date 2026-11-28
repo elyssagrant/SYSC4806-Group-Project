@@ -14,7 +14,6 @@ import sysc4806.project.survey.responses.NumberRangeResponse;
 import sysc4806.project.survey.responses.Response;
 import sysc4806.project.survey.responses.TextResponse;
 
-
 public class SurveyEditValidator {
     
 
@@ -56,15 +55,27 @@ public class SurveyEditValidator {
             }
         } else if(response instanceof NumberRangeResponse numberResponse) {
             NumberRangeQuestion numberQuestion = (NumberRangeQuestion) question;
+            if (!numberQuestion.getToggle() && numberResponse.getResponse() % 1 != 0) {
+                return "Response cannot be a decimal number";
+            }
             if(numberResponse.getResponse() > numberQuestion.getUpperBound()
             || numberResponse.getResponse() < numberQuestion.getLowerBound()) {
                 return "Response outside of allowed range";
             }
         } else if(response instanceof MultipleChoiceResponse mcqResponse) {
             MultipleChoiceQuestion mcq = (MultipleChoiceQuestion) question;
-            if(mcqResponse.getResponse() > mcq.getChoices().size() || mcqResponse.getResponse() < 0) {
-                return "Invalid multiple choice selection";
+            if (mcqResponse.getResponse() == null || mcqResponse.getResponse().isEmpty()) {
+                return "Missing response";
             }
+            if (!mcq.getToggle() && mcqResponse.getResponse().size() > 1) {
+                return "Only one choice may be selected";
+            }
+            for (int choice : mcqResponse.getResponse()) {
+                if(choice >= mcq.getChoices().size() || choice < 0) {
+                    return "Invalid multiple choice selection";
+                }
+            }
+
         }
         return null;
     }
