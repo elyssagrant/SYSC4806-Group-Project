@@ -1,5 +1,4 @@
 import { MultipleChoiceQuestion } from '../types';
-import { useEffect, useId } from 'react'
 import { FieldProps } from './componentTypes';
 
 
