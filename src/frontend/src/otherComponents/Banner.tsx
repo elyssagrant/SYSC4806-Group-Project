@@ -2,9 +2,6 @@ import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
 
 export default function Banner() {
-    const [tgMultipleChoice, setTGMultipleChoice] = useState(localStorage.getItem("toggleMultipleChoice") === "true");
-    const [tgBarChart, setTGBarChart] = useState(localStorage.getItem("toggleBarChart") === "true");
-    const [tgNumberRange, setTGNumberRange] = useState(localStorage.getItem("toggleNumberRange") === "true");
 
     return (
     <div className="topbar">
