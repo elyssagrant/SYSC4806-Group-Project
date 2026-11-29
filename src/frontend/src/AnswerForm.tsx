@@ -143,7 +143,7 @@ export default function ViewForm() {
         ) : (
             <div className="formNameContainer">
                 <h1>View Forms</h1>
-                <DiscoveryTable pageSize={10} onLoad={tableLoad} onPageChange={onPageChange} data={discoveryData} ></DiscoveryTable>
+                <DiscoveryTable onLoad={tableLoad} data={discoveryData} ></DiscoveryTable>
                 
                 <p className="questionNumber">Please enter an id.</p>
                 <label>
