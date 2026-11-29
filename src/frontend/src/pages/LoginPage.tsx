@@ -1,3 +1,4 @@
+
 import { FormEvent, useState } from "react"
 import { useNavigate } from "react-router-dom";
 import Wave from 'react-wavify'
@@ -81,6 +82,5 @@ export default function LoginPage(props: LoginPageProps) {
         </div>
         </>
     )
-
 
 }

@@ -11,7 +11,7 @@ public class NumberRangeResponse implements Response{
     @GeneratedValue
     private Integer id;
 
-    private Integer response;
+    private Double response;
 
     //Using default constructor
 
@@ -36,7 +36,7 @@ public class NumberRangeResponse implements Response{
      * Returns the value inputted.
      * @return The integer selected.
      */
-    public Integer getResponse() {
+    public Double getResponse() {
         return response;
     }
 
@@ -44,7 +44,7 @@ public class NumberRangeResponse implements Response{
      * Sets the stored response.
      * @param response The integer selected.
      */
-    public void setResponse(Integer response) {
+    public void setResponse(Double response) {
         this.response = response;
     }
 }

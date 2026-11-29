@@ -4,10 +4,18 @@
  */
 import { Answer, MultipleChoiceQuestion, NumberRangeQuestion, Question } from '../types'
 
-export type Response = string | number
+export type Response = string | number | string[] | number[]
 
 // Contains a question, and then which mode it is in. If answer, contain the answer
-export type FieldProps<Q extends Question> = { mode: 'edit'; question: Q; onChange: (question: Q) => void } | { mode: 'answer'; question: Q; value?: Response; onAnswer: (value: Response) => void }
+export type FieldProps<Q extends Question> = { 
+    mode: 'edit'; 
+    question: Q; 
+    onChange: (question: Q) => void }
+    | { mode: 'answer'; 
+    question: Q; 
+    value?: Response; 
+    onAnswer: (value: Response) => void 
+}
 
 // Options in the dropdown
 export const QUESTION_TYPES: {
@@ -25,11 +33,11 @@ export function newQuestion(type: Question['type'], index: number): Question {
     const id = tempId--;
     switch (type) {
         case 'Text':
-            return { type, id: id, questionText: '' };
+            return { type, id: id, questionText: '', toggle: false };
         case 'NumberRange':
-            return { type, id: id, questionText: '', lowerBound: 0, upperBound: 5 };
+            return { type, id: id, questionText: '', lowerBound: 0, upperBound: 5, toggle: false };
         case 'MultipleChoice':
-            return { type, id: id, questionText: '', choices: ['', ''] };
+            return { type, id: id, questionText: '', choices: ['', ''], toggle: false };
     }
 }
 
@@ -92,7 +100,14 @@ export function checkAnswer(q: Question, a: Answer): string | null {
                 return "Response is null";
             }
             const mc = (q as MultipleChoiceQuestion)
-            if (mc.choices.length >= (a.response as number)) {
+            const ch = Array.isArray(a.response) ? (a.response as string[]) : [];
+            if (ch.length === 0) {
+                return "Please select an option";
+            }
+            if (!mc.toggle && ch.length > 1) {
+                return "Only one option can be selected";
+            }
+            if (ch.some(p => !mc.choices.includes(p))) {
                 return "Response does not exist";
             }
             break;
@@ -104,6 +119,9 @@ export function checkAnswer(q: Question, a: Answer): string | null {
             const nr = (q as NumberRangeQuestion);
             if ((a.response as number) < nr.lowerBound || (a.response as number) > nr.upperBound) {
                 return "Response is out of bounds";
+            }
+            if (!nr.toggle && !Number.isInteger(Number(a.response))) {
+                return "Response must be a whole number"
             }
             break;
         }
@@ -119,11 +137,14 @@ export function convertMCStringToMCIndex(questions: Question[], answers: Answer[
     if (questions.length !== answers.length) {throw new Error("Questions and Answers lengths are not equal.");}
     answers.forEach((a, i) => {
         if (a.type === 'MultipleChoice') {
-            const index = (questions[i] as MultipleChoiceQuestion).choices.indexOf((a.response as string))
-            if (index < 0) {
+            const choices = (questions[i] as MultipleChoiceQuestion).choices;
+            const indexes = (a.response as string[]).map(c => choices.indexOf(c))
+
+            // Set the answer to index of the choice instead of the string response
+            if (indexes.some(value => value < 0)) {  
                 throw new Error("A multiple choice answer that does not exist has been selected.");
             }
-            a.response = index; // Set the answer to index of the choice instead of the string response
+            a.response = indexes;
         }
     });
 }
@@ -136,8 +157,8 @@ export function convertMCIndexToMCString(questions: Question[], answers: Answer[
     answers.forEach((a, i) => {
         if (a.type === 'MultipleChoice') {
             try {
-                const choice = (questions[i] as MultipleChoiceQuestion).choices[a.response as number]
-                a.response = choice;// Set the answer to string of the choice instead of the index response
+                const choices = (questions[i] as MultipleChoiceQuestion).choices
+                a.response = (a.response as number[]).map(value => choices[value]);// Set the answer to string of the choice instead of the index response
             } catch (error: any) {
                 throw new Error("A multiple choice answer that does not exist has been selected.");
             }

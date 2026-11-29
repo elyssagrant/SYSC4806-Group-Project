@@ -3,6 +3,8 @@ package sysc4806.project.survey.questions;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Component;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -10,7 +12,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import sysc4806.project.FeatureToggling.MultipleChoiceToggle;
 import sysc4806.project.survey.responses.MultipleChoiceResponse;
+
 
 @Entity
 public class MultipleChoiceQuestion extends Question {
@@ -19,9 +23,10 @@ public class MultipleChoiceQuestion extends Question {
     @JoinColumn(name = "response_id")
     private List<MultipleChoiceResponse> responses;
 
-
     private ArrayList<String> choices;
     private String questionText;
+
+    private boolean toggle = false;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -59,6 +64,10 @@ public class MultipleChoiceQuestion extends Question {
         return this.id;
     }
 
+    public boolean getToggle() {
+        return toggle;
+    }
+
     // *** Setters ***
 
     public void setResponses(ArrayList<MultipleChoiceResponse> newResponses){
@@ -75,6 +84,10 @@ public class MultipleChoiceQuestion extends Question {
 
     public void setId(Integer newId){
         this.id = newId;
+    }
+
+    public void setToggle(boolean toggle) {
+        this.toggle = toggle;
     }
 
     // *** Additional Methods ***

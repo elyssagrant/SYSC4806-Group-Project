@@ -11,6 +11,7 @@ export interface TextQuestion {
     type: 'Text'
     id: number
     questionText: string
+    toggle: boolean
 }
 
 export interface NumberRangeQuestion {
@@ -19,6 +20,8 @@ export interface NumberRangeQuestion {
     questionText: string
     lowerBound: number
     upperBound: number
+    toggle: boolean
+
 }
 
 export interface MultipleChoiceQuestion {
@@ -26,6 +29,8 @@ export interface MultipleChoiceQuestion {
     id: number
     questionText: string
     choices: string[]
+    toggle: boolean
+
 }
 
 export type Question = MultipleChoiceQuestion | NumberRangeQuestion | TextQuestion;
@@ -47,5 +52,5 @@ export interface Result {
 export interface Answer {
     id: number
     type: string
-    response: number | string
+    response: number | string | string[] | number[]
 }

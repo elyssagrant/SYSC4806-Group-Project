@@ -23,7 +23,10 @@ export default function ViewForm() {
             setName(form.name);
             setQuestions(form.questions);
             setVersion(form.version)
-            setAnswers(form.questions.map(q => ({ id: q.id, type: q.type, response: "" })));
+            setAnswers(form.questions.map(q => ({
+                id: q.id, type: q.type,
+                response: q.type === 'MultipleChoice' ? [] : ""
+            })));
         } catch (err: any) {
             setMessage(err.message)
             setFormSubmitError(true)

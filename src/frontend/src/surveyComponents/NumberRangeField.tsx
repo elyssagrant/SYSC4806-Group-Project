@@ -8,9 +8,9 @@ export default function NumberRangeField(props: FieldProps<NumberRangeQuestion>)
     const [sliderValue, setSliderValue] = useState(Math.floor((upperBound + lowerBound)/2));
 
     useEffect(() => {
-    if (props.mode === 'answer') {
-            props.onAnswer(sliderValue);
-    }
+        if (props.mode === 'answer') {
+            props.onAnswer(Number(sliderValue));
+        }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -50,6 +50,7 @@ export default function NumberRangeField(props: FieldProps<NumberRangeQuestion>)
             setSliderValue(Number(value))
             props.onAnswer(value);
         }
+        const step = question.toggle ? 0.1 : 1;
 
         return (
             <div className="formField">
@@ -61,7 +62,7 @@ export default function NumberRangeField(props: FieldProps<NumberRangeQuestion>)
                             type="range"
                             min={lowerBound}
                             max={upperBound}
-                            step={1}
+                            step={step}
                             value={sliderValue}
                             onChange={(newValues) => sliderChange(newValues.target.value)}
                         />

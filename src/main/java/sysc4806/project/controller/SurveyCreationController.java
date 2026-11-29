@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +21,12 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import sysc4806.project.FeatureToggling.MultipleChoiceToggle;
+import sysc4806.project.FeatureToggling.NumberRangeToggle;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
+import sysc4806.project.survey.questions.MultipleChoiceQuestion;
+import sysc4806.project.survey.questions.NumberRangeQuestion;
 import sysc4806.project.survey.questions.Question;
 
 
@@ -32,6 +37,11 @@ public class SurveyCreationController {
     // Survey repository for database access
     private final SurveyRepository surveyRepo;
 
+    // The constructor holds the result of the toggle
+    private final MultipleChoiceToggle multipleChoiceToggle;
+    private final NumberRangeToggle numberRangeToggle;
+
+
     // Match the format of the /questions request
     public record QuestionChanges(
         int version,
@@ -41,8 +51,13 @@ public class SurveyCreationController {
     ) {}
 
     // Constructor and initialize survey repository
-    public SurveyCreationController(SurveyRepository surveyRepo) {
+    public SurveyCreationController(
+        SurveyRepository surveyRepo,
+    @Qualifier("multipleChoice") MultipleChoiceToggle multipleChoiceToggle,
+    @Qualifier("numberRange") NumberRangeToggle numberRangeToggle) {
         this.surveyRepo = surveyRepo;
+        this.multipleChoiceToggle = multipleChoiceToggle;
+        this.numberRangeToggle = numberRangeToggle;
     }
 
     // Create a new survey with the given title
@@ -90,6 +105,12 @@ public class SurveyCreationController {
                         continue;
                     }
                     question.setId(null);
+                    if (question instanceof MultipleChoiceQuestion mc) {
+                        mc.setToggle(multipleChoiceToggle.doMultipleSelection());
+                    } else if (question instanceof NumberRangeQuestion nr) {
+                        nr.setToggle(numberRangeToggle.doFloats());
+                    }
+
                     survey.addQuestion(question);
                 }
                 // Delete questions(s) from survey

@@ -89,8 +89,8 @@ public class SurveyCreationControllerTest {
         question1.setId(1);
         NumberRangeQuestion question2 = new NumberRangeQuestion("How many spam would you like?");
         question2.setId(2);
-        question2.setLowerBound(1);
-        question2.setUpperBound(1000);
+        question2.setLowerBound(1.0);
+        question2.setUpperBound(1000.0);
         MultipleChoiceQuestion question3 = new MultipleChoiceQuestion("What are you getting?");
         ArrayList<String> choices = new ArrayList<>();
         choices.add("Egg and bacon");
