@@ -151,7 +151,7 @@ public class Survey {
             return 0;
         }
 
-        Integer expectedResponses = questions.getFirst().getNumberOfResponses();
+        Integer expectedResponses = questions.get(0).getNumberOfResponses();
         // make sure that the number of responses is not somehow negative
         if (expectedResponses < 0) {
             throw new IllegalStateException("Response count is negative: " + expectedResponses);
