@@ -9,7 +9,7 @@ export default function DiscoveryRow({ data }: DiscoveryRowProps) {
         <tr>
             <td>{data.id}</td> 
             <td>{data.title}</td>
-            <td>{data.isOpen}</td>
+            <td>{data.isOpen ? "Yes" : "No"}</td>
             <td>{data.numberOfResponses}</td>
             <td>{data.numberOfQuestions}</td>
         </tr>
