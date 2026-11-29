@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { answerForm, getId, viewForm } from "./formEndpoints";
+import { answerForm, getId, getSurveys, viewForm } from "./formEndpoints";
 import { Answer, Form, Question, SurveySummary } from "./types";
 import QuestionField from "./surveyComponents/QuestionField";
 import { checkAnswer, convertMCIndexToMCString, convertMCStringToMCIndex, Response } from "./surveyComponents/componentTypes";
@@ -44,8 +44,8 @@ export default function ViewForm() {
         setAnswers(old => old.map((a, i) => i === index ? {...a, response: update} : a))
     }
 
-    function tableLoad() {
-
+    async function tableLoad() {
+        setDiscoveryData(await getSurveys());
     }
 
     function onPageChange(pageNum: number) {
