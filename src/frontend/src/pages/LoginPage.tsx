@@ -1,6 +1,5 @@
 
 import { FormEvent, useState } from "react"
-import { useNavigate } from "react-router-dom";
 import Wave from 'react-wavify'
 
 export interface LoginPageProps {
@@ -10,7 +9,6 @@ export interface LoginPageProps {
 export default function LoginPage(props: LoginPageProps) {
     const [doRegister, setDoRegister] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const navigate = useNavigate();
 
     function postForm(url: string, data: Record<string,string>) {
         return fetch(url, {
@@ -34,13 +32,13 @@ export default function LoginPage(props: LoginPageProps) {
                 return;
             }
             const response = await postForm("/user/register", { username, password });
-            if (response.status != 200  || response.url.includes("error")) { 
+            if (response.status !== 200  || response.url.includes("error")) { 
                 setError("Could not create account"); return; 
             }
         }
 
         const response = await postForm("/login", { username, password });
-        if (response.status != 200  || response.url.includes("error")) {
+        if (response.status !== 200  || response.url.includes("error")) {
             setError("Invalid username or password");
             return;
         }
