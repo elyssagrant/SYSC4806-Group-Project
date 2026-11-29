@@ -12,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Transient;
 import sysc4806.project.FeatureToggling.MultipleChoiceToggle;
 import sysc4806.project.survey.responses.MultipleChoiceResponse;
 
@@ -105,6 +106,7 @@ public class MultipleChoiceQuestion extends Question {
         this.setQuestionText(mc.getQuestionText());
     }
 
+    @Transient
     public Integer getNumberOfResponses() {
         return responses.size();
     }

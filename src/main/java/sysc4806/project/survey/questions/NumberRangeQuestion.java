@@ -12,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Transient;
 import sysc4806.project.FeatureToggling.NumberRangeToggle;
 import sysc4806.project.survey.responses.NumberRangeResponse;
 @Entity
@@ -126,6 +127,7 @@ public class NumberRangeQuestion extends Question {
         this.setUpperBound(nr.getUpperBound());
     }
 
+    @Transient
     public Integer getNumberOfResponses() {
         return responses.size();
     }

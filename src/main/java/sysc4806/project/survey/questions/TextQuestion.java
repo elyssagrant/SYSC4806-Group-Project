@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Transient;
 import org.springframework.stereotype.Component;
 import sysc4806.project.survey.responses.TextResponse;
 
@@ -81,6 +82,7 @@ public class TextQuestion extends Question {
         this.setQuestionText(t.getQuestionText());
     }
 
+    @Transient
     public Integer getNumberOfResponses() {
         return responses.size();
     }
