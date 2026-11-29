@@ -5,6 +5,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,16 +22,18 @@ import java.util.List;
 @RequestMapping("/user")
 public class AccountController {
     private final AccountRepository accountRepo;
+    private final PasswordEncoder passwordEncoder;
 
-    public AccountController(AccountRepository accounts) {
+    public AccountController(AccountRepository accounts, PasswordEncoder passwordEncoder) {
         this.accountRepo = accounts;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @PostMapping("/register")
     public ResponseEntity<Void> createUser(@RequestParam String username, @RequestParam String password) {
         Account account = new Account();
         account.setUsername(username);
-        account.setPassword(password);
+        account.setPassword(passwordEncoder.encode(password));
         try {
             accountRepo.save(account);
         } catch (Exception e) {

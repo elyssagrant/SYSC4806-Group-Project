@@ -33,11 +33,13 @@ export default function LoginPage(props: LoginPageProps) {
                 return;
             }
             const response = await postForm("/user/register", { username, password });
-            if (response.status) { setError("Could not create account"); return; }
+            if (response.status != 200  || response.url.includes("error")) { 
+                setError("Could not create account"); return; 
+            }
         }
 
         const response = await postForm("/login", { username, password });
-        if (response.status) {
+        if (response.status != 200  || response.url.includes("error")) {
             setError("Invalid username or password");
             return;
         }

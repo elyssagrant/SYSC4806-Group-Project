@@ -15,7 +15,9 @@ export default function Banner(props: BannerProps) {
             {loggedIn && (<NavLink className="tab" to="/createform">Create Form</NavLink>)}
             <NavLink className="tab" to="/viewform" >View Form</NavLink>
             {loggedIn && (<NavLink className="tab" to="/metrics" >Metrics</NavLink>)}
-            {loggedIn && (<NavLink className="tab" to="/logout">Logout</NavLink>)}
+            <form action="/logout" method="post">
+            {loggedIn && (<button className="tab" type="submit" formMethod='post'>Logout</button>)}
+            </form>
             {!loggedIn && (<NavLink className="tab" to="/loginPage">Login</NavLink>)}
         </nav>
     </div>
