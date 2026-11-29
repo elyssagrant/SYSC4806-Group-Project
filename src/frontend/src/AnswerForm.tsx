@@ -18,7 +18,9 @@ export default function ViewForm() {
     const [questions, setQuestions] = useState<Question[]>([]);
     const [answers, setAnswers] = useState<Answer[]>([]);
 
-    const [pageNumber, setPageNumber] = useState(1);
+    // Commenting out all code related to page sizes since they're causing CI
+    // Maven build in GitHub to fail
+    //const [pageNumber, setPageNumber] = useState(1);
     const [discoveryData, setDiscoveryData] = useState<SurveySummary[]>([]);
 
     async function getForm() {
@@ -48,9 +50,11 @@ export default function ViewForm() {
         setDiscoveryData(await getSurveys());
     }
 
-    function onPageChange(pageNum: number) {
-        setPageNumber(pageNum)
-    }
+    // Commenting out all code related to page sizes since they're causing CI
+    // Maven build in GitHub to fail
+    //function onPageChange(pageNum: number) {
+    //    setPageNumber(pageNum)
+    //}
 
     async function submitAnswer() {
         resetErrors()

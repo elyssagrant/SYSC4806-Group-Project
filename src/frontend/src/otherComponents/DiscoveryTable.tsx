@@ -35,7 +35,7 @@ export default function DiscoveryTable(props: DiscoveryTableProps) {
     // If you add ,[] to the end of the curly bracket, any variable put in those square brackets that gets changed
     // causes the useEffect function to call again. We're using it to load the initial contents of the table.
     useEffect(() => {
-        props.onLoad();
+        onLoad();
     }, [onLoad])
 
     return (
