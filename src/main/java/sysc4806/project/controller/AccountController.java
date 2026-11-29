@@ -26,7 +26,7 @@ public class AccountController {
         this.accountRepo = accounts;
     }
 
-    @PostMapping("/user/register")
+    @PostMapping("/register")
     public ResponseEntity<Void> createUser(@RequestParam String username, @RequestParam String password) {
         Account account = new Account();
         account.setUsername(username);

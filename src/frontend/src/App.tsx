@@ -7,6 +7,7 @@ import Banner from './otherComponents/Banner';
 import MetricsPage from './pages/MetricsPage'
 import LandingPage from "./pages/LandingPage";
 import { loggedIn } from './formEndpoints';
+import LoginPage from './pages/LoginPage';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -35,7 +36,7 @@ function App() {
           <Route path='/viewform' element={<ViewForm/>}></Route>
           {isLoggedIn && (<Route path='/metrics' element={<MetricsPage/>}></Route>)}
           {isLoggedIn && (<Route path='/logout'></Route>)}
-          {!isLoggedIn && (<Route path='/login'></Route>)}
+          {!isLoggedIn && (<Route path='/loginPage' element={<LoginPage/>}></Route>)}
           <Route path='*' element={<h1>Not Found</h1>}></Route>
         </Routes>
 

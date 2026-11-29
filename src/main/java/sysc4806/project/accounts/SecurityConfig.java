@@ -9,8 +9,14 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -18,7 +24,8 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests((authorize) -> authorize
+        http.csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers(
                                 "/public/**",
                                 "/manifest.json",
@@ -26,7 +33,7 @@ public class SecurityConfig {
                                 "/index.html",
                                 "/title-image.png",
                                 "/favicon.ico",
-                                "/register",
+                                "/user/register",
                                 "/login",
                                 "/logout"
                         ).permitAll()
@@ -34,8 +41,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/survey/owned").authenticated()
                         .requestMatchers(HttpMethod.GET, "/survey/{id}/metrics").authenticated()
                         .anyRequest().permitAll() // Decided to make this permit all by default,
-                        // This means we don't have to worry about resources that we haven't added here
-                        // Only add here if there is a new authenticated endpoint/resource
                 )
                 .httpBasic(Customizer.withDefaults())
                 .formLogin(form -> form
@@ -46,5 +51,14 @@ public class SecurityConfig {
                         .permitAll()
                 ).logout(logout -> logout.permitAll());
         return http.build();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        DelegatingPasswordEncoder delegatingPasswordEncoder =
+                (DelegatingPasswordEncoder) PasswordEncoderFactories.createDelegatingPasswordEncoder();
+        delegatingPasswordEncoder.setDefaultPasswordEncoderForMatches(new BCryptPasswordEncoder());
+
+        return delegatingPasswordEncoder;
     }
 }
