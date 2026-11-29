@@ -1,5 +1,8 @@
 package sysc4806.project.controller;
 
+import java.util.List;
+import java.util.ArrayList;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -8,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
+import sysc4806.project.survey.SurveySummary;
 import sysc4806.project.survey.questions.MultipleChoiceQuestion;
 import sysc4806.project.survey.questions.NumberRangeQuestion;
 import sysc4806.project.survey.questions.Question;
