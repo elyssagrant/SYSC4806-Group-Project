@@ -1,5 +1,4 @@
 import { NavLink } from 'react-router-dom';
-import { loggedIn } from '../formEndpoints';
 
 export interface BannerProps {
     loggedIn: boolean
