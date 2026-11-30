@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { answerForm, getId, getSurveys, viewForm } from "./formEndpoints";
 import { Answer, Form, Question, SurveySummary } from "./types";
 import QuestionField from "./surveyComponents/QuestionField";
@@ -46,11 +46,12 @@ export default function ViewForm() {
         setAnswers(old => old.map((a, i) => i === index ? {...a, response: update} : a))
     }
 
-    async function tableLoad() {
+    // Prevent page from continually fetching discovery table
+    const tableLoad = useCallback(async () => {
         const surveys = await getSurveys();
         // Only show open surveys
         setDiscoveryData(surveys.filter(s => s.isOpen));
-    }
+    }, []);
 
     // Commenting out all code related to page sizes since they're causing CI
     // Maven build in GitHub to fail
