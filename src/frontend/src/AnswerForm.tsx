@@ -47,7 +47,9 @@ export default function ViewForm() {
     }
 
     async function tableLoad() {
-        setDiscoveryData(await getSurveys());
+        const surveys = await getSurveys();
+        // Only show open surveys
+        setDiscoveryData(surveys.filter(s => s.isOpen));
     }
 
     // Commenting out all code related to page sizes since they're causing CI

@@ -44,7 +44,6 @@ export default function DiscoveryTable(props: DiscoveryTableProps) {
                 <thead>
                     <th>ID</th>
                     <th>Title</th> 
-                    <th>Open?</th>
                     <th>Responses</th>
                     <th>Questions</th>
                 </thead>
