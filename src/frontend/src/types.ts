@@ -54,3 +54,11 @@ export interface Answer {
     type: string
     response: number | string | string[] | number[]
 }
+
+export interface SurveySummary {
+    id: number
+    title: string
+    isOpen: boolean
+    numberOfResponses: number
+    numberOfQuestions: number
+}
