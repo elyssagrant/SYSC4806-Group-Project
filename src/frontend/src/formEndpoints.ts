@@ -152,6 +152,20 @@ export async function deleteForm(id: string): Promise<void> {
     }
 }
 
+export async function closeForm(id: String): Promise<string> {
+    const response = await fetch(`/survey/${id}/close`, {
+        method: 'POST'
+    })
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(`${data.message}`)
+    }
+
+    if (!data.id) { throw new Error('Error: id is null.') }
+    return data.id
+}
+
 export async function answerForm(id: string, version: number, answers: Answer[]): Promise<void> {
     let response: Response
     try {

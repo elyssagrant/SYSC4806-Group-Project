@@ -1,6 +1,7 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import * as ep from "./metricsEndpoints";
 import {Result} from "./types";
+import {useLocation} from 'react-router-dom';
 
 export default function Metrics() {
     const [id, setId] = useState("");
@@ -26,6 +27,13 @@ export default function Metrics() {
         }
 
         setConfirmId(true);
+    }
+
+    async function checkForPassedId() {
+        if( useLocation().state.id !== undefined) {
+            setId(useLocation().state.id);
+            await generateMetrics();
+        }
     }
 
     // function resetMetrics() {

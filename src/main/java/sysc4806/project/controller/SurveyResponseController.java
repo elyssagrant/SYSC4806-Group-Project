@@ -44,9 +44,14 @@ public class SurveyResponseController {
     SerializedSurvey response;
         try {
             Survey survey = surveyRepo.findById(id).orElseThrow(); // load survey from database
-            model.addAttribute("survey", survey);
-            Question[] questions = survey.getQuestions().toArray(new Question[0]);
-            response = new SerializedSurvey(survey.getTitle(), survey.getVersion(), questions);
+            if(survey.getIsOpen()) {
+                model.addAttribute("survey", survey);
+                Question[] questions = survey.getQuestions().toArray(new Question[0]);
+                response = new SerializedSurvey(survey.getTitle(), survey.getVersion(), questions);
+            }
+            else {
+                throw new IllegalAccessException("The form has been closed by the owner");
+            }
         } catch (Exception e) {
             System.out.println("There was an error sending the survey: " + e.getMessage());
             return ResponseEntity.notFound().build();
