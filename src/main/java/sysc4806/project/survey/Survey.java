@@ -114,6 +114,10 @@ public class Survey {
         return version;
     }
 
+    public Instant getCreationDate() {
+        return creationDate;
+    }
+
     // *** SETTERS ***
 
     public void setId(Integer id) {

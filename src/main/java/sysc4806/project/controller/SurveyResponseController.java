@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import sysc4806.project.accounts.Account;
 import sysc4806.project.accounts.AccountDTO;
 import sysc4806.project.accounts.AccountRepository;
+import sysc4806.project.survey.OwnedSurveySummary;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
 import sysc4806.project.survey.SurveySummary;
@@ -146,12 +147,12 @@ public class SurveyResponseController {
     }
 
     @GetMapping("/owned")
-    public ResponseEntity<List<SurveySummary>> showSurvey(
+    public ResponseEntity<List<OwnedSurveySummary>> showSurvey(
         @AuthenticationPrincipal AccountDTO user) {
-        List<SurveySummary> response = new ArrayList<>();
+        List<OwnedSurveySummary> response = new ArrayList<>();
         Account account = accountRepo.findById(user.id()).orElseThrow();
         for (Survey survey : account.getOwnedSurveys()) {
-            response.add(new SurveySummary(survey));
+            response.add(new OwnedSurveySummary(survey));
         }
         return ResponseEntity.ok(response);
     }

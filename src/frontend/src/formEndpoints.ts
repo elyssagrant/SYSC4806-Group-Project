@@ -4,7 +4,7 @@
  */
 
 import { questionsEqual } from "./surveyComponents/componentTypes";
-import { Answer, Form, Question, SurveySummary } from "./types"
+import { Answer, Form, OwnedSurveySummary, Question, SurveySummary } from "./types"
 
 export function getId(): string | null {
     return localStorage.getItem("id");
@@ -205,5 +205,11 @@ export async function loggedIn(): Promise<boolean> {
 export async function getSurveys(): Promise<SurveySummary[]> {
     const response = await fetch('/survey');
     if (!response.ok) throw new Error('Could not load surveys');
+    return response.json();
+}
+
+export async function getOwnedSurveys(): Promise<OwnedSurveySummary[]> {
+    const response = await fetch('/survey/owner');
+    if (!response.ok) throw new Error('Could not load owned surveys');
     return response.json();
 }
