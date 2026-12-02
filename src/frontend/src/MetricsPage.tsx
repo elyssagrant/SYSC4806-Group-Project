@@ -1,7 +1,6 @@
 import {useEffect, useState} from "react";
 import * as ep from "./metricsEndpoints";
 import {Result} from "./types";
-import {useLocation} from 'react-router-dom';
 
 export default function Metrics() {
     const [id, setId] = useState("");

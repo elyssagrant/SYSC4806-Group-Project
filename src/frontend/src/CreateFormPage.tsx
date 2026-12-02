@@ -51,7 +51,7 @@ export default function CreateFormPage() {
                 setFormSubmitError(true)
                 return;
             }
-        } else if (selectedEditType == EDIT_TYPES.Close) {
+        } else if (selectedEditType === EDIT_TYPES.Close) {
             try {
                 const metricsId: string = await closeForm(id);
                 localStorage.setItem("metrics-id", metricsId)
