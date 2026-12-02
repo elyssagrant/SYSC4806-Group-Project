@@ -125,7 +125,7 @@ export async function viewForm(id: string): Promise<Form> {
     const response = await fetch(`/survey/${id}`)
     const data = await response.json().catch(() => ({}));
 
-    if (!response.ok) throw new Error(`There was a problem viewing this form: ${data.message}`)
+    if (!response.ok) throw new Error(`There was a problem viewing this form: ${data.errors}`)
 
     if (!data || !Array.isArray(data.questions)) {
         throw new FormRequestError(response.status, 'Error: Server returned a malformed form.')
@@ -150,6 +150,20 @@ export async function deleteForm(id: string): Promise<void> {
     } catch (err: any) {
         throw new Error(err.message || "Unknown error")
     }
+}
+
+export async function closeForm(id: String): Promise<string> {
+    const response = await fetch(`/survey/${id}/close`, {
+        method: 'POST'
+    })
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(`${data.message}`)
+    }
+
+    if (!data.id) { throw new Error('Error: id is null.') }
+    return data.id
 }
 
 export async function answerForm(id: string, version: number, answers: Answer[]): Promise<void> {

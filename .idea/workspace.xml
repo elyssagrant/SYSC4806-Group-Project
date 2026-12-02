@@ -5,8 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7012a8c7-60bd-4c02-9610-07dd2be03b32" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/frontend/src/formEndpoints.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/src/formEndpoints.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyCreationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyCreationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyResponseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyResponseController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,21 +18,21 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "RabbyZhaoCarleton"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;RabbyZhaoCarleton&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/elyssagrant/SYSC4806-Group-Project.git",
-    "accountId": "a8d371aa-d52e-431e-96a6-d44a6fb60266"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/elyssagrant/SYSC4806-Group-Project.git&quot;,
+    &quot;accountId&quot;: &quot;a8d371aa-d52e-431e-96a6-d44a6fb60266&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="3MoBmLHCvtpUd0rdnQDKzX8LJcL" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -42,8 +44,9 @@
     "Maven.Waveform [package].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "#75 on discovery",
+    "git-widget-placeholder": "close-survey",
     "kotlin-language-version-configured": "true",
+    "ts.external.directory.path": "C:\\Users\\Elyss\\OneDrive\\Documents\\School\\Software Validation\\Labs\\Lab 3\\SYSC4806-Group-Project\\src\\frontend\\node_modules\\typescript\\lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>

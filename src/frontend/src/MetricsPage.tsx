@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import * as ep from "./metricsEndpoints";
 import {Result} from "./types";
 
@@ -8,6 +8,14 @@ export default function Metrics() {
     const [fetchError, setFetchError] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
     const [results, setResults] = useState<Result[]>([]);
+
+    useEffect ( ()=> {
+        let metricsId = localStorage.getItem("metrics-id");
+        if (metricsId !== null && metricsId !== undefined && metricsId !== "") {
+            setId(metricsId);
+            localStorage.setItem("metrics-id", "");
+        }
+    }, [])
 
     async function generateMetrics() {
         try {
