@@ -12,7 +12,7 @@ export default function Metrics() {
 
     useEffect ( ()=> {
         let metricsId = localStorage.getItem("metrics-id");
-        if (metricsId !== null && metricsId != undefined && metricsId !== "") {
+        if (metricsId !== null && metricsId !== undefined && metricsId !== "") {
             setId(metricsId);
             localStorage.setItem("metrics-id", "");
         }

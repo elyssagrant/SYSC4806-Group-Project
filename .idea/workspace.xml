@@ -6,10 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="b2bfe584-43a7-4dd5-a78f-2d82211ba4c5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/src/CreateFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/src/CreateFormPage.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/frontend/src/MetricsPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/src/MetricsPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/sysc4806/project/charts/SurveyResultsGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sysc4806/project/charts/SurveyResultsGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyCreationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyCreationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/frontend/src/metricsEndpoints.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/src/metricsEndpoints.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
