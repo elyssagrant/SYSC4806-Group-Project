@@ -125,7 +125,7 @@ export async function viewForm(id: string): Promise<Form> {
     const response = await fetch(`/survey/${id}`)
     const data = await response.json().catch(() => ({}));
 
-    if (!response.ok) throw new Error(`There was a problem viewing this form: ${data.message}`)
+    if (!response.ok) throw new Error(`There was a problem viewing this form: ${data.errors}`)
 
     if (!data || !Array.isArray(data.questions)) {
         throw new FormRequestError(response.status, 'Error: Server returned a malformed form.')

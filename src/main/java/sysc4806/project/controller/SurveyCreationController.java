@@ -167,6 +167,7 @@ public class SurveyCreationController {
         try {
             Survey survey = surveyRepo.findById(id).orElseThrow();  // load survey from database
             survey.setIsOpen(false);
+            surveyRepo.save(survey);
 
             return ResponseEntity.accepted().body(Map.of("id", Integer.toString(id)));
         } catch (Exception e) {
