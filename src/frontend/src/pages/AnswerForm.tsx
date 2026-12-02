@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react"
-import { answerForm, getId, viewForm } from "../formEndpoints";
-import { Answer, Form, Question } from "../types";
-import QuestionField from "../surveyComponents/QuestionField";
-import { checkAnswer, convertMCIndexToMCString, convertMCStringToMCIndex, Response } from "../surveyComponents/componentTypes";
+import { useCallback, useEffect, useState } from "react"
+import { answerForm, getId, getSurveys, viewForm } from "./formEndpoints";
+import { Answer, Form, Question, SurveySummary } from "./types";
+import QuestionField from "./surveyComponents/QuestionField";
+import { checkAnswer, convertMCIndexToMCString, convertMCStringToMCIndex, Response } from "./surveyComponents/componentTypes";
+import DiscoveryTable from "./otherComponents/DiscoveryTable";
+
 
 export default function ViewForm() {
     const [id, setId] = useState('');
@@ -16,6 +18,11 @@ export default function ViewForm() {
     const [name, setName] = useState("");
     const [questions, setQuestions] = useState<Question[]>([]);
     const [answers, setAnswers] = useState<Answer[]>([]);
+
+    // Commenting out all code related to page sizes since they're causing CI
+    // Maven build in GitHub to fail
+    //const [pageNumber, setPageNumber] = useState(1);
+    const [discoveryData, setDiscoveryData] = useState<SurveySummary[]>([]);
 
     async function getForm() {
         try {
@@ -39,6 +46,19 @@ export default function ViewForm() {
         if (update === undefined) return;
         setAnswers(old => old.map((a, i) => i === index ? {...a, response: update} : a))
     }
+
+    // Prevent page from continually fetching discovery table
+    const tableLoad = useCallback(async () => {
+        const surveys = await getSurveys();
+        // Only show open surveys
+        setDiscoveryData(surveys.filter(s => s.isOpen));
+    }, []);
+
+    // Commenting out all code related to page sizes since they're causing CI
+    // Maven build in GitHub to fail
+    //function onPageChange(pageNum: number) {
+    //    setPageNumber(pageNum)
+    //}
 
     async function submitAnswer() {
         resetErrors()
@@ -131,6 +151,8 @@ export default function ViewForm() {
         ) : (
             <div className="formNameContainer">
                 <h1>View Forms</h1>
+                <DiscoveryTable onLoad={tableLoad} data={discoveryData} ></DiscoveryTable>
+                
                 <p className="questionNumber">Please enter an id.</p>
                 <label>
                     ID
