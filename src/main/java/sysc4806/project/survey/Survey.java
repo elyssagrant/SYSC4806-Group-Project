@@ -63,6 +63,15 @@ public class Survey {
         creationDate = Instant.now();
     }
 
+    public Survey(Account account) {
+        owner = account;
+        questionMap = new HashMap<>();
+        isOpen = false;
+        title = "";
+        version = 0;
+        creationDate = Instant.now();
+    }
+
     public Survey(String title){
         questionMap = new HashMap<>();
         isOpen = false;
@@ -121,6 +130,10 @@ public class Survey {
 
     public void setQuestions(List<Question> questions) {
         this.questions = questions;
+    }
+
+    public void setOwner(Account account) {
+        this.owner = account;
     }
 
     // *** ADDITIONAL METHODS ***

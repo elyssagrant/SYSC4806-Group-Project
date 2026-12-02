@@ -1,6 +1,5 @@
 package sysc4806.project.accounts;
 
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -15,7 +14,7 @@ public class AccountDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) {
+    public AccountDTO loadUserByUsername(String username) {
         Account account = accounts.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException(username));
         return AccountDTO.from(account);
     }

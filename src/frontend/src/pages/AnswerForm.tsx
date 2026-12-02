@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react"
-import { answerForm, getId, getSurveys, viewForm } from "./formEndpoints";
-import { Answer, Form, Question, SurveySummary } from "./types";
-import QuestionField from "./surveyComponents/QuestionField";
-import { checkAnswer, convertMCIndexToMCString, convertMCStringToMCIndex, Response } from "./surveyComponents/componentTypes";
-import DiscoveryTable from "./otherComponents/DiscoveryTable";
+import { answerForm, getId, getSurveys, viewForm } from "../formEndpoints";
+import { Answer, Form, Question, SurveySummary } from "../types";
+import QuestionField from "../surveyComponents/QuestionField";
+import { checkAnswer, convertMCIndexToMCString, convertMCStringToMCIndex, Response } from "../surveyComponents/componentTypes";
+import DiscoveryTable from "../otherComponents/DiscoveryTable";
 
 
 export default function ViewForm() {
