@@ -1,14 +1,25 @@
 package sysc4806.project.controller;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
+import sysc4806.project.accounts.Account;
+import sysc4806.project.accounts.AccountDTO;
+import sysc4806.project.accounts.AccountRepository;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
 import sysc4806.project.survey.SurveySummary;
@@ -20,9 +31,6 @@ import sysc4806.project.survey.responses.MultipleChoiceResponse;
 import sysc4806.project.survey.responses.NumberRangeResponse;
 import sysc4806.project.survey.responses.Response;
 import sysc4806.project.survey.responses.TextResponse;
-
-import java.util.HashMap;
-import java.util.Map;
 
 
 @Controller
@@ -36,10 +44,12 @@ public class SurveyResponseController {
 
     // Survey repository for database access
     private final SurveyRepository surveyRepo;
+    private final AccountRepository accountRepo;
 
     // Constructor
-    public SurveyResponseController(SurveyRepository surveyRepo) {
+    public SurveyResponseController(SurveyRepository surveyRepo, AccountRepository accountRepo) {
         this.surveyRepo = surveyRepo;
+        this.accountRepo = accountRepo;
     }
 
     // Show the survey with the given ID
@@ -133,6 +143,17 @@ public class SurveyResponseController {
             summaries.add(new SurveySummary(survey));
         }
         return ResponseEntity.ok(summaries);
+    }
+
+    @GetMapping("/owned")
+    public ResponseEntity<List<SurveySummary>> showSurvey(
+        @AuthenticationPrincipal AccountDTO user) {
+        List<SurveySummary> response = new ArrayList<>();
+        Account account = accountRepo.findById(user.id()).orElseThrow();
+        for (Survey survey : account.getOwnedSurveys()) {
+            response.add(new SurveySummary(survey));
+        }
+        return ResponseEntity.ok(response);
     }
 }
 

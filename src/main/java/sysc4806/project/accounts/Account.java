@@ -39,6 +39,10 @@ public class Account {
         return username;
     }
 
+    public List<Survey> getOwnedSurveys() {
+        return this.ownedSurveys;
+    }
+
     /* Setters */
 
     public void setId(int id) {
