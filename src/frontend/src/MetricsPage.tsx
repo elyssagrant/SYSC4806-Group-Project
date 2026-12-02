@@ -10,6 +10,14 @@ export default function Metrics() {
     const [errorMessage, setErrorMessage] = useState("");
     const [results, setResults] = useState<Result[]>([]);
 
+    useEffect ( ()=> {
+        let metricsId = localStorage.getItem("metrics-id");
+        if (metricsId !== null && metricsId != undefined && metricsId !== "") {
+            setId(metricsId);
+            localStorage.setItem("metrics-id", "");
+        }
+    }, [])
+
     async function generateMetrics() {
         try {
             const metrics: Result[] = await ep.getMetrics(id);
@@ -27,13 +35,6 @@ export default function Metrics() {
         }
 
         setConfirmId(true);
-    }
-
-    async function checkForPassedId() {
-        if( useLocation().state.id !== undefined) {
-            setId(useLocation().state.id);
-            await generateMetrics();
-        }
     }
 
     // function resetMetrics() {

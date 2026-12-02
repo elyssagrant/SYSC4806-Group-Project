@@ -54,7 +54,8 @@ export default function CreateFormPage() {
         } else if (selectedEditType == EDIT_TYPES.Close) {
             try {
                 const metricsId: string = await closeForm(id);
-                navigate("/metrics/", {state: {id: metricsId}});
+                localStorage.setItem("metrics-id", metricsId)
+                navigate("/metrics/");
             } catch (err: any) {
                 setMessage("There was an error closing the form: " + err.message)
                 setFormSubmitError(true)

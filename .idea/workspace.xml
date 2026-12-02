@@ -6,8 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="b2bfe584-43a7-4dd5-a78f-2d82211ba4c5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/frontend/src/CreateFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/src/CreateFormPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/frontend/src/MetricsPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/src/MetricsPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/sysc4806/project/charts/SurveyResultsGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sysc4806/project/charts/SurveyResultsGenerator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyCreationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/sysc4806/project/controller/SurveyCreationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/sysc4806/project/survey/controller/SurveyCreationControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/sysc4806/project/survey/controller/SurveyCreationControllerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,13 +19,13 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JUnit.SurveyCreationControllerTest.executor": "Run",
-    "git-widget-placeholder": "close-survey",
-    "ts.external.directory.path": "C:\\Users\\Elyss\\OneDrive\\Documents\\School\\Software Validation\\Labs\\Lab 3\\SYSC4806-Group-Project\\src\\frontend\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JUnit.SurveyCreationControllerTest.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;close-survey&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Elyss\\OneDrive\\Documents\\School\\Software Validation\\Labs\\Lab 3\\SYSC4806-Group-Project\\src\\frontend\\node_modules\\typescript\\lib&quot;
   }
-}]]></component>
+}</component>
   <component name="TaskManager">
     <servers />
   </component>

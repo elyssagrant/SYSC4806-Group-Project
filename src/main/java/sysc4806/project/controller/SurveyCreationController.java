@@ -166,9 +166,7 @@ public class SurveyCreationController {
     public ResponseEntity<Map<String, String>> closeSurvey(@PathVariable("id") Integer id) {
         try {
             Survey survey = surveyRepo.findById(id).orElseThrow();  // load survey from database
-            System.out.println("Obtained survey");
             survey.setIsOpen(false);
-            System.out.println("Survey openness:" + survey.getIsOpen());
 
             return ResponseEntity.accepted().body(Map.of("id", Integer.toString(id)));
         } catch (Exception e) {
