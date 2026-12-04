@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { SurveySummary } from "../types";
-import DiscoveryRow from "./DiscoveryRow";
 
 
 interface DiscoveryTableProps {
