@@ -58,7 +58,16 @@ export interface Answer {
 export interface SurveySummary {
     id: number
     title: string
-    isOpen: boolean
+    numberOfQuestions: number
+    numberOfResponses: number
+    dateCreated: Date
+}
+
+export interface OwnedSurveySummary {
+    id: number
+    title: string
     numberOfResponses: number
     numberOfQuestions: number
+    dateCreated: Date
+    open: boolean
 }

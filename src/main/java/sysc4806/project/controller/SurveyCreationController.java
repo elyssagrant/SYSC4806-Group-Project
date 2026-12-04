@@ -7,10 +7,9 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,6 +22,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import sysc4806.project.FeatureToggling.MultipleChoiceToggle;
 import sysc4806.project.FeatureToggling.NumberRangeToggle;
+import sysc4806.project.accounts.Account;
+import sysc4806.project.accounts.AccountDTO;
+import sysc4806.project.accounts.AccountRepository;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
 import sysc4806.project.survey.questions.MultipleChoiceQuestion;
@@ -36,6 +38,7 @@ public class SurveyCreationController {
     
     // Survey repository for database access
     private final SurveyRepository surveyRepo;
+    private final AccountRepository accountRepo;
 
     // The constructor holds the result of the toggle
     private final MultipleChoiceToggle multipleChoiceToggle;
@@ -53,21 +56,26 @@ public class SurveyCreationController {
     // Constructor and initialize survey repository
     public SurveyCreationController(
         SurveyRepository surveyRepo,
+        AccountRepository accountRepo,
     @Qualifier("multipleChoice") MultipleChoiceToggle multipleChoiceToggle,
     @Qualifier("numberRange") NumberRangeToggle numberRangeToggle) {
         this.surveyRepo = surveyRepo;
         this.multipleChoiceToggle = multipleChoiceToggle;
         this.numberRangeToggle = numberRangeToggle;
+        this.accountRepo = accountRepo;
     }
 
     // Create a new survey with the given title
     @PostMapping
     public ResponseEntity<Map<String,String>> createNewSurvey(
-            @RequestParam(name = "name", required = true) String name){
+            @RequestParam(name = "name", required = true) String name,
+            @AuthenticationPrincipal AccountDTO user
+        ){
         Map<String,String> body;
         int id;
         try {
-            Survey survey = new Survey();
+            Account account = this.accountRepo.findById(user.id()).orElseThrow();
+            Survey survey = new Survey(account);
             survey.setTitle(name);
             survey.setIsOpen(true);
             survey = surveyRepo.save(survey);
@@ -93,8 +101,6 @@ public class SurveyCreationController {
             if (survey.getVersion() != changes.version()) {
                 return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", "Invalid form version: An edit may have already been made during this session."));
             }
-
-
             try {
                 Map<String,String> questionErrors = new HashMap<>();
                 // Add question(s) to survey

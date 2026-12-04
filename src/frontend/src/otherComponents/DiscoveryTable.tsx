@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { SurveySummary } from "../types";
-import DiscoveryRow from "./DiscoveryRow";
 
 
 interface DiscoveryTableProps {
@@ -49,7 +48,12 @@ export default function DiscoveryTable(props: DiscoveryTableProps) {
                 </thead>
                 <tbody>
                     {data.map((SurveySummary) => (
-                        <DiscoveryRow data={SurveySummary}></DiscoveryRow>
+                    <tr>
+                        <td>{SurveySummary.id}</td> 
+                        <td>{SurveySummary.title}</td>
+                        <td>{SurveySummary.numberOfResponses}</td>
+                        <td>{SurveySummary.numberOfQuestions}</td>
+                    </tr>
                     ))}
                 </tbody>
             </table>
