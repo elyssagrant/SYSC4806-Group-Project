@@ -124,11 +124,11 @@ public class MetricsControllerTest {
                 .value((body -> {
                     List<?> results = body;
 
-                    Map<?, ?> result = (Map<?, ?>) results.get(1);
+                    Map<?, ?> result = (Map<?, ?>) results.get(2);
                     Object questionText = result.get("questionText");
                     Object chartResponse = result.get("chart");
 
-                    assertEquals("How many group members do you have?", questionText);
+                    assertEquals("What department are you working under?", questionText);
                     assertNotNull(chartResponse);
                 }));
     }
