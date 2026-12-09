@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import * as ep from "./metricsEndpoints";
 import {Result} from "./types";
+import {getOwnedSurveys} from "./formEndpoints";
 
 export default function Metrics() {
     const [id, setId] = useState("");
@@ -17,8 +18,43 @@ export default function Metrics() {
         }
     }, [])
 
+    async function isViewable() : Promise<boolean> {
+        try {
+            const ownedSurveys: OwnedSurveySummary[] = await getOwnedSurveys();
+        } catch (err : any)
+        {
+            setErrorMessage("Cannot view metrics: " + err.message);
+            return false;
+        }
+
+        let owned : boolean = false;
+
+        for(OwnedSurveySummary survey: ownedSurveys) {
+            if(survey.getId().toString() == id) {
+                if(!survey.getIsOpen()) {
+                    setErrorMessage("Cannot view metrics: Form must be closed before metrics can be view");
+                    return false;
+                }
+                owned = true;
+                break;
+            }
+        }
+
+        if(!owned) {
+            setErrorMessage("Cannot view metrics: You are not the owner of this survey")
+            return false;
+        }
+
+        return true;
+    }
     async function generateMetrics() {
         try {
+
+            if(!await isViewable()) {
+                setFetchError(true);
+                return;
+            }
+
             const metrics: Result[] = await ep.getMetrics(id);
 
             setResults(metrics);
