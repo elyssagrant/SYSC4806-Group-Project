@@ -5,15 +5,17 @@ interface DiscoveryTableProps {
     showOwned: boolean
     onRowClick: (summary: SurveySummary | OwnedSurveySummary) => void
     pageSize: number
+    loadFlag: number
 }
 
 /**
  * A table that displays all available forms, paginated
  */
 export default function DiscoveryTable(props: DiscoveryTableProps) {
-    const { pageSize, showOwned, onRowClick} = props;
+    const { pageSize, showOwned, onRowClick, loadFlag} = props;
     const [pageNum, setPageNum] = useState(0);
     const [data, setData] = useState<OwnedSurveySummary[] | SurveySummary[]>([])
+
     let tableHeaders: string[] = [];
     if (showOwned) {
         tableHeaders = ["ID", "Title", "Questions", "Responses", "Created", "Open"];
@@ -24,7 +26,7 @@ export default function DiscoveryTable(props: DiscoveryTableProps) {
     useEffect(() => {
         tableLoad();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [loadFlag]);
 
     async function tableLoad () {
         if (showOwned) {

@@ -34,6 +34,7 @@ export default function CreateFormPage() {
     const [formSubmitError, setFormSubmitError] = useState(false);
     const [hasMessage, setHasMessage] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
+    const [loadFlag, setLoadFlag] = useState(1);
 
     // The list of questions on the remote end.
     // compared and used to compile a list of operations when saving
@@ -94,6 +95,7 @@ export default function CreateFormPage() {
             return;
         }
         setSubmittedForm(true);
+        setLoadFlag(loadFlag*-1);
     }
 
     function addQuestion() {
@@ -183,7 +185,7 @@ export default function CreateFormPage() {
                     </option>
                     ))}
                 </select>
-                <DiscoveryTable showOwned={true} pageSize={PAGE_SIZE} onRowClick={() => {}}></DiscoveryTable>
+                <DiscoveryTable showOwned={true} pageSize={PAGE_SIZE} onRowClick={() => {}} loadFlag={loadFlag}></DiscoveryTable>
                 { selectedEditType === EDIT_TYPES.Create ? (
                 <>
                     <label>

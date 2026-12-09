@@ -88,7 +88,7 @@ export default function Metrics() {
             ) : (
                 <div className="formNameContainer">
                     <h1>View Survey Metrics</h1>
-                    <DiscoveryTable showOwned={true} pageSize={PAGE_SIZE} onRowClick={() => {}}></DiscoveryTable>
+                    <DiscoveryTable showOwned={true} pageSize={PAGE_SIZE} onRowClick={() => {}} loadFlag={0}></DiscoveryTable>
                     <p className="questionNumber">Please enter an id.</p>
                     <label>
                         ID

@@ -130,7 +130,7 @@ export default function ViewForm() {
         ) : (
             <div className="formNameContainer">
                 <h1>View Forms</h1>
-                <DiscoveryTable showOwned={false} pageSize={PAGE_SIZE} onRowClick={() => {}}></DiscoveryTable>
+                <DiscoveryTable showOwned={false} pageSize={PAGE_SIZE} onRowClick={() => {}} loadFlag={0}></DiscoveryTable>
                 <p className="questionNumber">Please enter an id.</p>
                 <label>
                     ID
