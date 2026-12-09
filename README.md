@@ -1,18 +1,30 @@
 # SYSC4806-Group-Project
+
+## Overview
+This repository contains the Group Project for SYSC 4806, Software Engineering Lab.
+The team will be implementing the Mini-SurveyMonkey concept, with Spring Feature Toggling.
+
 ## Azure Deployment
 Domain link: sysc4806-group-16-project-hmace8gzfwbrhagx.norwayeast-01.azurewebsites.net
 
-This repository contains the Group Project for SYSC 4806, Software Engineering Lab. 
-The team will be implementing the Mini-SurveyMonkey concept, with Spring Feature Toggling.
-
 ## State of the Project
-Implementing core functionality and stylized front end:
-Azure deployment (https://github.com/elyssagrant/SYSC4806-Group-Project/issues/2): Complete
-Integrate CI (https://github.com/elyssagrant/SYSC4806-Group-Project/issues/3): Complete
-Implement landing page and other frontend improvements (https://github.com/elyssagrant/SYSC4806-Group-Project/issues/57): Complete
-Metrics Page to organize charts and survey results (https://github.com/elyssagrant/SYSC4806-Group-Project/issues/58): Complete
-Submitting answers to surveys (https://github.com/elyssagrant/SYSC4806-Group-Project/issues/48, https://github.com/elyssagrant/SYSC4806-Group-Project/issues/60): Complete
-Implementing toggle feature (https://github.com/elyssagrant/SYSC4806-Group-Project/issues/27): In Progress
+Current Project Milestone: 3
+
+The following is a summary of the project's core features and the details of their implementation:
+
+<ins>Table 1: Feature Summary</ins>
+
+Feature | Milestone Implemented | Issue Link(s) |Status
+--- | --- | --- | ---
+Survey Creation and Viewing | 1 | [#20](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/20), [#37](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/37), [#44](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/44) | Complete
+Azure Deployment and CI | 1 | [#16](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/16) | Complete
+Stylized Frontend | 2 | [#34](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/34), [#57](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/57), [#62](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/62) | Complete
+Survey Answering | 2 | [#19](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/19), [#60](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/60) | Complete
+Survey Metrics Page | 2 | [#38](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/38), [#64](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/64), [#68](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/68) | Complete
+Feature Toggling with FF4J (for Multi-Select and Decimal Range questions) | 2 | [#73](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/73) | Complete
+Survey Closing | 3 | [#82](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/82) | Complete
+Survey Discovery | 3 | [#75](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/75) | Complete
+Accounts | 3 | [#74](https://github.com/elyssagrant/SYSC4806-Group-Project/pull/74) | Complete
 
 ## Model Class Diagram
 ![uml_class_diagram.png](plantUML/rendered/java-class-diagram.svg)
