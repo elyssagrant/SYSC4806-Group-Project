@@ -79,6 +79,8 @@ public class SurveyCreationController {
             survey.setTitle(name);
             survey.setIsOpen(true);
             survey = surveyRepo.save(survey);
+            account.getOwnedSurveys().add(survey);
+            accountRepo.save(account);
             id = survey.getId();
             body = Map.of("id", Integer.toString(id));
         } catch (Exception e) {

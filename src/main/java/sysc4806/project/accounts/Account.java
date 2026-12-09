@@ -18,6 +18,7 @@ public class Account {
     private String password;
 
     @OneToMany
+    @JoinColumn(name = "survey_id")
     private List<Survey> ownedSurveys;
 
     public Account() {
@@ -55,5 +56,9 @@ public class Account {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public void addToOwnedSurveys(Survey ownedSurvey) {
+        this.ownedSurveys.add(ownedSurvey);
     }
 }

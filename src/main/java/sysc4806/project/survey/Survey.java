@@ -118,6 +118,10 @@ public class Survey {
         return creationDate;
     }
 
+    public Account getOwner() {
+        return owner;
+    }
+
     // *** SETTERS ***
 
     public void setId(Integer id) {

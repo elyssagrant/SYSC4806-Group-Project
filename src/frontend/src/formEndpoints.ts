@@ -202,14 +202,14 @@ export async function loggedIn(): Promise<boolean> {
     }
 }
 
-export async function getSurveys(): Promise<SurveySummary[]> {
-    const response = await fetch('/survey');
+export async function getSurveys(pageNumber: number, pageSize: number): Promise<SurveySummary[]> {
+    const response = await fetch(`/survey?pageNumber=${pageNumber}&pageSize=${pageSize}`);
     if (!response.ok) throw new Error('Could not load surveys');
     return response.json();
 }
 
-export async function getOwnedSurveys(): Promise<OwnedSurveySummary[]> {
-    const response = await fetch('/survey/owner');
+export async function getOwnedSurveys(pageNumber: number, pageSize: number): Promise<OwnedSurveySummary[]> {
+    const response = await fetch(`/survey/account/owned?pageNumber=${pageNumber}&pageSize=${pageSize}`);
     if (!response.ok) throw new Error('Could not load owned surveys');
     return response.json();
 }

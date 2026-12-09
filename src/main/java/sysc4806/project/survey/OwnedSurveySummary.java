@@ -8,7 +8,7 @@ public record OwnedSurveySummary(
     Integer numberOfResponses, 
     Integer numberOfQuestions,
     Instant dateCreated,
-    boolean open
+    String open
 ) {
 
     public OwnedSurveySummary(Survey survey) {
@@ -18,7 +18,7 @@ public record OwnedSurveySummary(
             survey.getNumberOfResponses(),
             survey.getQuestions().size(),
             survey.getCreationDate(),
-            survey.getIsOpen()
+            survey.getIsOpen() ? "True" : "False"
         );
     }
 }

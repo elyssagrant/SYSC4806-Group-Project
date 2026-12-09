@@ -1,62 +1,82 @@
-import { useEffect } from "react";
-import { SurveySummary } from "../types";
-
-
+import { useEffect, useState } from "react";
+import { OwnedSurveySummary, SurveySummary } from '../types';
+import { getOwnedSurveys, getSurveys } from "../formEndpoints";
 interface DiscoveryTableProps {
-    // Commenting out all code related to page sizes since they're causing CI
-    // Maven build in GitHub to fail
-    //pageSize: number // The total number of entries that can exist in the table at a time.
-
-    data: SurveySummary[] // What the table renders
-    // We implement the page system on the backend as well. This sends another request with a new page number.
-    // When the page number is changed - the component's parent should send the appropriate fetch (owned forms vs discovery) and modify the data prop based on input
-
-    // Commenting out all code related to page sizes since they're causing CI
-    // Maven build in GitHub to fail
-    //onPageChange: (pageNumber: number) => void
-    
-    // This gets called when the component loads. This is when the initial fetch should run.
-    onLoad: () => void
+    showOwned: boolean
+    onRowClick: (summary: SurveySummary | OwnedSurveySummary) => void
+    pageSize: number
 }
-
 
 /**
  * A table that displays all available forms, paginated
  */
 export default function DiscoveryTable(props: DiscoveryTableProps) {
-    let { data } = props;
-    // Commenting out all code related to page sizes since they're causing CI
-    // Maven build in GitHub to fail
-    //const { pageSize, onPageChange, onLoad } = props;
-    const { onLoad } = props;
+    const { pageSize, showOwned, onRowClick} = props;
+    const [pageNum, setPageNum] = useState(0);
+    const [data, setData] = useState<OwnedSurveySummary[] | SurveySummary[]>([])
+    let tableHeaders: string[] = [];
+    if (showOwned) {
+        tableHeaders = ["ID", "Title", "Questions", "Responses", "Created", "Open"];
+    } else {
+        tableHeaders = ["ID", "Title", "Author", "Questions", "Responses", "Created"];
+    }
 
-    // This function is a react hook that gets called on component load.
-    // If you add ,[] to the end of the curly bracket, any variable put in those square brackets that gets changed
-    // causes the useEffect function to call again. We're using it to load the initial contents of the table.
     useEffect(() => {
-        onLoad();
-    }, [onLoad])
+        tableLoad();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    async function tableLoad () {
+        if (showOwned) {
+            setData(await getOwnedSurveys(0, pageSize));
+        } else {
+            setData(await getSurveys(0, pageSize));
+        }
+    }
+
+    async function onPageChange(pageNum: number) {
+        setPageNum(pageNum);
+        if (showOwned) {
+            setData(await getOwnedSurveys(pageNum, pageSize));
+        } else {
+            setData(await getSurveys(pageNum, pageSize));
+        }
+    }
 
     return (
+        <> 
+        {(data.length !== 0 || pageNum !== 0) && (
         <div className="survey-table-div">
             <table className="survey-table">
                 <thead>
-                    <th>ID</th>
-                    <th>Title</th> 
-                    <th>Responses</th>
-                    <th>Questions</th>
+                    {
+                        tableHeaders.map((header) => (
+                            <th>{header}</th>
+                        ))
+                    }
                 </thead>
                 <tbody>
                     {data.map((SurveySummary) => (
-                    <tr>
-                        <td>{SurveySummary.id}</td> 
-                        <td>{SurveySummary.title}</td>
-                        <td>{SurveySummary.numberOfResponses}</td>
-                        <td>{SurveySummary.numberOfQuestions}</td>
-                    </tr>
+                        <tr key={SurveySummary.id}>
+                        {(Object.keys(SurveySummary) as (keyof typeof SurveySummary)[]).map((key) => (
+                            <td key={key} onClick={() => onRowClick(SurveySummary)}>
+                                {typeof SurveySummary[key] === 'object' 
+                                && SurveySummary[key] instanceof Date
+                                ? (SurveySummary[key] as Date).toLocaleDateString()
+                                : (SurveySummary[key] as string | number)}
+                            </td>
+                        ))}
+                        </tr>
                     ))}
                 </tbody>
             </table>
+            <div className="pageButtonDiv">
+                <button className="pageButton" onClick={() => onPageChange(Math.max(pageNum - 1, 0))}>{"<<"}</button>
+                <p>Page {pageNum + 1}</p>
+                <button className="pageButton" onClick={() => onPageChange(Math.max(pageNum + 1, 0))}>{">>"}</button>
+            </div>
         </div>
+        )}
+        </>
     );
 }

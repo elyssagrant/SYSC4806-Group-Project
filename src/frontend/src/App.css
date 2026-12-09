@@ -99,3 +99,10 @@ body {
 .survey-table tbody td {
   background-color: var(--White);
 }
+
+.pageButtonDiv {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  justify-items: center;
+}

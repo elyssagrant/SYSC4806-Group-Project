@@ -3,6 +3,7 @@ import { checkQuestion, newQuestion, QUESTION_TYPES } from "../surveyComponents/
 import { Form, Question } from '../types';
 import QuestionField from "../surveyComponents/QuestionField";
 import { saveToForm, createForm, getId, storeId, viewForm, FormRequestError, deleteForm } from "../formEndpoints";
+import DiscoveryTable from "../otherComponents/DiscoveryTable";
 
 //Edit modes to select for the dropdown.
 enum EDIT_TYPES {
@@ -10,6 +11,8 @@ enum EDIT_TYPES {
     Create = 'Create',
     Delete = 'Delete'
 }
+
+const PAGE_SIZE = 10;
 
 export default function CreateFormPage() {
     const [name, setName] = useState('');
@@ -158,6 +161,7 @@ export default function CreateFormPage() {
                     </option>
                     ))}
                 </select>
+                <DiscoveryTable showOwned={true} pageSize={PAGE_SIZE} onRowClick={() => {}}></DiscoveryTable>
                 { selectedEditType === EDIT_TYPES.Create ? (
                 <>
                     <label>
