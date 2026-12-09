@@ -18,6 +18,7 @@ import sysc4806.project.survey.questions.TextQuestion;
 import java.util.ArrayList;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
@@ -77,6 +78,21 @@ public class SurveyCreationControllerTest {
                 .exchange()
                 .expectStatus()
                 .isCreated();
+    }
+
+    @Test
+    void closeSurvey_validCall() {
+        Survey survey = new Survey();
+        survey.setIsOpen(true);
+        when(repo.save(any())).thenAnswer(i -> i.getArguments()[0]);
+        when(repo.findById(any())).thenReturn(Optional.of(survey));
+
+        restTestClient.post().uri("/survey/1/close")
+                .exchange()
+                .expectStatus()
+                .isAccepted();
+
+        assertFalse(survey.getIsOpen());
     }
 
     private static Survey createSurvey() {

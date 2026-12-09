@@ -169,4 +169,18 @@ public class SurveyCreationController {
         }
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/{id}/close")
+    public ResponseEntity<Map<String, String>> closeSurvey(@PathVariable("id") Integer id) {
+        try {
+            Survey survey = surveyRepo.findById(id).orElseThrow();  // load survey from database
+            survey.setIsOpen(false);
+            surveyRepo.save(survey);
+
+            return ResponseEntity.accepted().body(Map.of("id", Integer.toString(id)));
+        } catch (Exception e) {
+            System.out.println("There was a problem: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Survey does not exist"));
+        }
+    }
 }

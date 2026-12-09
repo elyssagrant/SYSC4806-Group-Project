@@ -2,14 +2,25 @@ import { useState } from "react"
 import { checkQuestion, newQuestion, QUESTION_TYPES } from "../surveyComponents/componentTypes";
 import { Form, Question } from '../types';
 import QuestionField from "../surveyComponents/QuestionField";
-import { saveToForm, createForm, getId, storeId, viewForm, FormRequestError, deleteForm } from "../formEndpoints";
 import DiscoveryTable from "../otherComponents/DiscoveryTable";
+import {
+    saveToForm,
+    createForm,
+    getId,
+    storeId,
+    viewForm,
+    FormRequestError,
+    deleteForm,
+    closeForm
+} from "../formEndpoints";
+import { useNavigate } from "react-router-dom";
 
 //Edit modes to select for the dropdown.
 enum EDIT_TYPES {
     Edit = 'Edit',
     Create = 'Create',
-    Delete = 'Delete'
+    Delete = 'Delete',
+    Close = 'Close'
 }
 
 const PAGE_SIZE = 10;
@@ -31,6 +42,7 @@ export default function CreateFormPage() {
     // Current questions in editing session
     const [questions, setQuestions] = useState<Question[]>([]);
     const [questionErrors, setQuestionErrors] = useState<Record<number, string>>({});
+    const navigate = useNavigate();
 
     // For getting an existing form
     async function getOrDeleteForm() {
@@ -39,6 +51,16 @@ export default function CreateFormPage() {
                 await deleteForm(id);
             } catch (err: any) {
                 setMessage("There was an error deleting the form: " + err.message)
+                setFormSubmitError(true)
+                return;
+            }
+        } else if (selectedEditType === EDIT_TYPES.Close) {
+            try {
+                const metricsId: string = await closeForm(id);
+                localStorage.setItem("metrics-id", metricsId)
+                navigate("/metrics/");
+            } catch (err: any) {
+                setMessage("There was an error closing the form: " + err.message)
                 setFormSubmitError(true)
                 return;
             }

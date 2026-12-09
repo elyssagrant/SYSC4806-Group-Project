@@ -41,7 +41,7 @@ import sysc4806.project.survey.responses.TextResponse;
 public class SurveyResponseController {
 
     //Need to use a record since when serializing a normal map<string,string> doesn't work for the questions array
-    public record SerializedSurvey(String name, int version, Question[] questions) {}
+    public record SerializedSurvey(String name, int version, Question[] questions, String errors) {}
 
     public record ResponseRecord(int version, Response[] responses){}
 
@@ -61,9 +61,14 @@ public class SurveyResponseController {
     SerializedSurvey response;
         try {
             Survey survey = surveyRepo.findById(id).orElseThrow(); // load survey from database
-            model.addAttribute("survey", survey);
-            Question[] questions = survey.getQuestions().toArray(new Question[0]);
-            response = new SerializedSurvey(survey.getTitle(), survey.getVersion(), questions);
+            if(survey.getIsOpen()) {
+                model.addAttribute("survey", survey);
+                Question[] questions = survey.getQuestions().toArray(new Question[0]);
+                response = new SerializedSurvey(survey.getTitle(), survey.getVersion(), questions, null);
+            }
+            else {
+                return ResponseEntity.badRequest().body(new SerializedSurvey(null, 0, null, "This survey has already been closed"));
+            }
         } catch (Exception e) {
             System.out.println("There was an error sending the survey: " + e.getMessage());
             return ResponseEntity.notFound().build();

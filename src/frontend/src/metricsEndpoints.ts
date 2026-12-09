@@ -2,7 +2,7 @@ import {Result} from './types'
 
 export async function getMetrics(id: string): Promise<Result[]> {
     const response = await fetch(
-        `http://localhost:8080/survey/${id}/metrics`
+        `/survey/${id}/metrics`
     );
 
     if (!response.ok) {
