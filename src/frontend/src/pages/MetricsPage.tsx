@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as ep from "../metricsEndpoints";
 import {Result} from "../types";
 import DiscoveryTable from "../otherComponents/DiscoveryTable";
@@ -12,7 +12,7 @@ export default function Metrics() {
     const [errorMessage, setErrorMessage] = useState("");
     const [results, setResults] = useState<Result[]>([]);
 
-    useEffect ( ()=> {
+    useEffect(()=> {
         let metricsId = localStorage.getItem("metrics-id");
         if (metricsId !== null && metricsId !== undefined && metricsId !== "") {
             setId(metricsId);
