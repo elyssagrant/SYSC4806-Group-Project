@@ -139,6 +139,20 @@ public class SurveyResponseController {
         }
         return ResponseEntity.ok(summaries);
     }
+
+    @GetMapping("/account/allOwned")
+    public ResponseEntity<List<OwnedSurveySummary>> showSurvey(
+            @AuthenticationPrincipal AccountDTO user) {
+
+        List<OwnedSurveySummary> response = new ArrayList<>();
+        Account account = accountRepo.findById(user.id()).orElseThrow();
+
+        for (Survey survey : account.getOwnedSurveys()) {
+            response.add(new OwnedSurveySummary(survey));
+        }
+
+        return ResponseEntity.ok(response);
+    }
 }
 
 

@@ -39,3 +39,17 @@ export function getTextResponses(result: Result): string[] {
 export function getQuestionText(result: Result): string {
     return result.questionText;
 }
+
+export async function getOwnedSurveys(): Promise<OwnedSurveySummary[]> {
+    const response = await fetch(`/survey/account/allOwned`);
+    if (!response.ok) throw new Error('Could not load owned surveys');
+    return response.json();
+}
+
+export function getSurveyId(survey: OwnedSurveySummary): number {
+    return survey.id;
+}
+
+export function isSurveyOpen(survey: OwnedSurveySummary): boolean {
+    return (survey.open === "True");
+}
