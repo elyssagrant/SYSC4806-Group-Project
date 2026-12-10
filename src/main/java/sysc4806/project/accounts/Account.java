@@ -1,5 +1,6 @@
 package sysc4806.project.accounts;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.*;
@@ -24,6 +25,7 @@ public class Account {
     public Account() {
         username = "";
         password = "";
+        ownedSurveys = new ArrayList<>();
     }
 
     /* Getters */

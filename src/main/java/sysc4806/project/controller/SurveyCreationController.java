@@ -171,7 +171,9 @@ public class SurveyCreationController {
     }
 
     @PostMapping("/{id}/close")
-    public ResponseEntity<Map<String, String>> closeSurvey(@PathVariable("id") Integer id) {
+    public ResponseEntity<Map<String, String>> closeSurvey(
+        @PathVariable("id") Integer id,
+        @AuthenticationPrincipal AccountDTO user) {
         try {
             Survey survey = surveyRepo.findById(id).orElseThrow();  // load survey from database
             survey.setIsOpen(false);
