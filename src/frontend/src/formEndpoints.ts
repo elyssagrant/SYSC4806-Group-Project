@@ -4,7 +4,7 @@
  */
 
 import { questionsEqual } from "./surveyComponents/componentTypes";
-import { Answer, Form, Question, SurveySummary } from "./types"
+import { Answer, Form, OwnedSurveySummary, Question, SurveySummary } from "./types"
 
 export function getId(): string | null {
     return localStorage.getItem("id");
@@ -65,8 +65,6 @@ async function formError(response: Response): Promise<FormRequestError> {
                 }
             }
         }
-
-
         const message = data.message;
         return new FormRequestError(response.status, message, questionErrors)
     } catch (err) {
@@ -196,8 +194,36 @@ export async function answerForm(id: string, version: number, answers: Answer[])
     }
 }
 
-export async function getSurveys(): Promise<SurveySummary[]> {
-    const response = await fetch('/survey');
+/**
+ * This is a request to check if a user is logged in or not
+ */
+export async function loggedIn(): Promise<boolean> {
+    const response = await fetch(`/user/auth`, {
+        method: 'GET'
+    })
+
+    try {
+        const status = response.status;
+        const result = await response.json();
+        switch (status) {
+            case 200:
+                return result;
+            default:
+                return false;
+        }
+    } catch(error: any) {
+        throw new Error(error.message || "Unknown error")
+    }
+}
+
+export async function getSurveys(pageNumber: number, pageSize: number): Promise<SurveySummary[]> {
+    const response = await fetch(`/survey?pageNumber=${pageNumber}&pageSize=${pageSize}`);
     if (!response.ok) throw new Error('Could not load surveys');
+    return response.json();
+}
+
+export async function getOwnedSurveys(pageNumber: number, pageSize: number): Promise<OwnedSurveySummary[]> {
+    const response = await fetch(`/survey/account/owned?pageNumber=${pageNumber}&pageSize=${pageSize}`);
+    if (!response.ok) throw new Error('Could not load owned surveys');
     return response.json();
 }

@@ -65,7 +65,15 @@
             <artifactId>jfreechart</artifactId>
             <version>1.5.4</version>
         </dependency>
-
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
         <dependency>
             <groupId>org.ff4j</groupId>
             <artifactId>ff4j-web</artifactId>
@@ -83,7 +91,6 @@
             <artifactId>ff4j-aop</artifactId>
             <version>${ff4j.version}</version>
         </dependency>
-
     </dependencies>
 
     <build>
