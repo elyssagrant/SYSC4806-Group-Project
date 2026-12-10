@@ -1,6 +1,9 @@
-import {useEffect, useState} from "react";
-import * as ep from "./metricsEndpoints";
-import {Result} from "./types";
+import { useEffect, useState } from "react";
+import * as ep from "../metricsEndpoints";
+import {Result} from "../types";
+import DiscoveryTable from "../otherComponents/DiscoveryTable";
+
+const PAGE_SIZE = 10;
 
 export default function Metrics() {
     const [id, setId] = useState("");
@@ -9,7 +12,7 @@ export default function Metrics() {
     const [errorMessage, setErrorMessage] = useState("");
     const [results, setResults] = useState<Result[]>([]);
 
-    useEffect ( ()=> {
+    useEffect(()=> {
         let metricsId = localStorage.getItem("metrics-id");
         if (metricsId !== null && metricsId !== undefined && metricsId !== "") {
             setId(metricsId);
@@ -85,6 +88,7 @@ export default function Metrics() {
             ) : (
                 <div className="formNameContainer">
                     <h1>View Survey Metrics</h1>
+                    <DiscoveryTable showOwned={true} pageSize={PAGE_SIZE} onRowClick={() => {}} loadFlag={0}></DiscoveryTable>
                     <p className="questionNumber">Please enter an id.</p>
                     <label>
                         ID

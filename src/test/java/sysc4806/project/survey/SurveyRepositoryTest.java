@@ -10,15 +10,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import sysc4806.project.accounts.Account;
+import sysc4806.project.accounts.AccountRepository;
 
 @DataJpaTest
 public class SurveyRepositoryTest {
 
     @Autowired
     private SurveyRepository surveyRepository;
+    @Autowired
+    private AccountRepository accountRepository;
 
     private Survey newSurvey(String title) {
         Survey survey = new Survey(title);
+        Account account = new Account();
+        account.setUsername("test");
+        account.setPassword("test");
+        accountRepository.save(account);
+        survey.setOwner(account);
         survey.setQuestions(new ArrayList<>());
         return survey;
     }

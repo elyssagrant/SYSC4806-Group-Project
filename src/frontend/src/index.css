@@ -3,7 +3,8 @@
   --Black: black;
   --MidBlue: cornflowerblue;
   --BabyBlue: lightblue;
-  --DeepBlue: blue
+  --DeepBlue: blue;
+  --DarkBlue: #1e2a4a;
 }
 
 body {
@@ -30,6 +31,15 @@ input[type=text] {
   margin: 8px;
 }
 
+input[type=password] {
+  border-radius: 20px;
+  border: 1px solid var(--White);
+  color: var(--Black);
+  width: 250px;
+  height: 30px;
+  margin: 8px;
+}
+
 input[type=number] {
   border-radius: 20px;
   border: 1px solid var(--White);
@@ -41,6 +51,15 @@ input[type=number] {
 
 input[type=radio] {
   border: 1px solid var(--White);
+}
+
+input[type=submit] {
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid var(--MidBlue);
+  background-color: var(--MidBlue);
+  color: white;
+  margin: 10px;
 }
 
 button {
@@ -105,11 +124,13 @@ select {
 
 .formNameContainer {
   margin: auto;
+  margin-top: 5vh;
   width: 50vw;
   vertical-align: center;
   border-radius: 20px;
   background-color: var(--BabyBlue);
   padding: 2% 5%;
+  z-index: 1;
 }
 
 .singleQuestionContainer {

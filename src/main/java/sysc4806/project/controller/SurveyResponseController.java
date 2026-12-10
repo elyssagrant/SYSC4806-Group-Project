@@ -1,14 +1,28 @@
 package sysc4806.project.controller;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
+import sysc4806.project.accounts.Account;
+import sysc4806.project.accounts.AccountDTO;
+import sysc4806.project.accounts.AccountRepository;
+import sysc4806.project.survey.OwnedSurveySummary;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
 import sysc4806.project.survey.SurveySummary;
@@ -20,9 +34,6 @@ import sysc4806.project.survey.responses.MultipleChoiceResponse;
 import sysc4806.project.survey.responses.NumberRangeResponse;
 import sysc4806.project.survey.responses.Response;
 import sysc4806.project.survey.responses.TextResponse;
-
-import java.util.HashMap;
-import java.util.Map;
 
 
 @Controller
@@ -36,10 +47,12 @@ public class SurveyResponseController {
 
     // Survey repository for database access
     private final SurveyRepository surveyRepo;
+    private final AccountRepository accountRepo;
 
     // Constructor
-    public SurveyResponseController(SurveyRepository surveyRepo) {
+    public SurveyResponseController(SurveyRepository surveyRepo, AccountRepository accountRepo) {
         this.surveyRepo = surveyRepo;
+        this.accountRepo = accountRepo;
     }
 
     // Show the survey with the given ID
@@ -132,12 +145,57 @@ public class SurveyResponseController {
     }
 
     @GetMapping
-    public ResponseEntity<List<SurveySummary>> listSurveys() {
+    public ResponseEntity<List<SurveySummary>> listSurveys(
+            @RequestParam(name="pageNumber", required = true) int pageNumber,
+            @RequestParam(name="pageSize", required = true) int pageSize) {
+
+        // Sanitize page Numbers
+        if (pageNumber < 0) {pageNumber = 0;}
+        if (pageSize < 1) {pageSize = 1;}
+
         List<SurveySummary> summaries = new ArrayList<>();
+
+        // Add the page
+        int currentIndex = 0;
+        int numAdded = 0;
         for (Survey survey : surveyRepo.findAll()) {
-            summaries.add(new SurveySummary(survey));
+            if (currentIndex >= pageSize*pageNumber) {
+                if (numAdded < pageSize) {
+                    summaries.add(new SurveySummary(survey));
+                    numAdded++;
+                }
+            }
+            currentIndex++;
         }
         return ResponseEntity.ok(summaries);
+    }
+
+    @GetMapping("/account/owned")
+    public ResponseEntity<List<OwnedSurveySummary>> showSurvey(
+        @AuthenticationPrincipal AccountDTO user,
+        @RequestParam(name="pageNumber", required = true) int pageNumber,
+        @RequestParam(name="pageSize", required = true) int pageSize) {
+
+        List<OwnedSurveySummary> response = new ArrayList<>();
+        Account account = accountRepo.findById(user.id()).orElseThrow();
+
+        // Sanitize page Numbers
+        if (pageNumber < 0) {pageNumber = 0;}
+        if (pageSize < 1) {pageSize = 1;}
+        int currentIndex = 0;
+        int numAdded = 0;
+
+        for (Survey survey : account.getOwnedSurveys()) {
+            if (currentIndex >= pageSize*pageNumber) {
+                if (numAdded < pageSize) {
+                    response.add(new OwnedSurveySummary(survey));
+                    numAdded++;
+                }
+            }
+            currentIndex++;
+        }
+
+        return ResponseEntity.ok(response);
     }
 }
 

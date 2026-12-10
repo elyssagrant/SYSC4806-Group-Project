@@ -1,8 +1,22 @@
 package sysc4806.project.survey;
 
 import java.time.Instant;
-import java.util.*;
-import jakarta.persistence.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.Transient;
+import sysc4806.project.accounts.Account;
 import sysc4806.project.survey.questions.Question;
 
 @Entity
@@ -19,7 +33,13 @@ public class Survey {
     // This value is used to guard against invalid edits.
     private int version;
 
+    // The owner of the account - lazy means the owner won't be loaded until we access it in the code
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "account_id")
+    private Account owner;
+
     private final Instant creationDate;
+
 
     /**
         This makes sure that all questions inside this list are persisted, and that if the survey gets removed,
@@ -36,6 +56,15 @@ public class Survey {
     private Map<Integer, Question> questionMap;
 
     public Survey(){
+        questionMap = new HashMap<>();
+        isOpen = false;
+        title = "";
+        version = 0;
+        creationDate = Instant.now();
+    }
+
+    public Survey(Account account) {
+        owner = account;
         questionMap = new HashMap<>();
         isOpen = false;
         title = "";
@@ -85,6 +114,14 @@ public class Survey {
         return version;
     }
 
+    public Instant getCreationDate() {
+        return creationDate;
+    }
+
+    public Account getOwner() {
+        return owner;
+    }
+
     // *** SETTERS ***
 
     public void setId(Integer id) {
@@ -101,6 +138,10 @@ public class Survey {
 
     public void setQuestions(List<Question> questions) {
         this.questions = questions;
+    }
+
+    public void setOwner(Account account) {
+        this.owner = account;
     }
 
     // *** ADDITIONAL METHODS ***

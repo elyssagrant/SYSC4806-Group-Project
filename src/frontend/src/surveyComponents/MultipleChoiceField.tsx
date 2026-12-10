@@ -7,7 +7,6 @@ export default function MultipleChoiceField( props: FieldProps<MultipleChoiceQue
     const { question } = props;
     const groupName = useId();
 
-
     if (props.mode === 'edit') {
         const { onChange } = props;
 
@@ -56,7 +55,6 @@ export default function MultipleChoiceField( props: FieldProps<MultipleChoiceQue
     } else {
         const { value, onAnswer } = props;
         const selected = Array.isArray(value) ? (value as string[]) : [];
-
         const toggleChoice = (choice: string) => {
             onAnswer(selected.includes(choice)
                 ? selected.filter(c => c !== choice)
@@ -79,11 +77,8 @@ export default function MultipleChoiceField( props: FieldProps<MultipleChoiceQue
                             {choice}
                         </label>
                     </div>
-                ))
-                    
-                }
+                ))}
             </div>
         )
-
     }
 }

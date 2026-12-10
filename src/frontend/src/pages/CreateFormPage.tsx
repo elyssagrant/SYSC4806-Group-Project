@@ -1,8 +1,8 @@
 import { useState } from "react"
-import { useNavigate } from 'react-router-dom';
-import { checkQuestion, newQuestion, QUESTION_TYPES } from "./surveyComponents/componentTypes";
-import { Form, Question } from './types';
-import QuestionField from "./surveyComponents/QuestionField";
+import { checkQuestion, newQuestion, QUESTION_TYPES } from "../surveyComponents/componentTypes";
+import { Form, Question } from '../types';
+import QuestionField from "../surveyComponents/QuestionField";
+import DiscoveryTable from "../otherComponents/DiscoveryTable";
 import {
     saveToForm,
     createForm,
@@ -12,7 +12,8 @@ import {
     FormRequestError,
     deleteForm,
     closeForm
-} from "./formEndpoints";
+} from "../formEndpoints";
+import { useNavigate } from "react-router-dom";
 
 //Edit modes to select for the dropdown.
 enum EDIT_TYPES {
@@ -21,6 +22,8 @@ enum EDIT_TYPES {
     Delete = 'Delete',
     Close = 'Close'
 }
+
+const PAGE_SIZE = 10;
 
 export default function CreateFormPage() {
     const [name, setName] = useState('');
@@ -31,6 +34,7 @@ export default function CreateFormPage() {
     const [formSubmitError, setFormSubmitError] = useState(false);
     const [hasMessage, setHasMessage] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
+    const [loadFlag, setLoadFlag] = useState(1);
 
     // The list of questions on the remote end.
     // compared and used to compile a list of operations when saving
@@ -91,6 +95,7 @@ export default function CreateFormPage() {
             return;
         }
         setSubmittedForm(true);
+        setLoadFlag(loadFlag*-1);
     }
 
     function addQuestion() {
@@ -180,6 +185,7 @@ export default function CreateFormPage() {
                     </option>
                     ))}
                 </select>
+                <DiscoveryTable showOwned={true} pageSize={PAGE_SIZE} onRowClick={() => {}} loadFlag={loadFlag}></DiscoveryTable>
                 { selectedEditType === EDIT_TYPES.Create ? (
                 <>
                     <label>
