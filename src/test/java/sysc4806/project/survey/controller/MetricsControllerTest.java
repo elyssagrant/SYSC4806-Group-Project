@@ -1,17 +1,11 @@
 package sysc4806.project.survey.controller;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.security.test.context.support.TestExecutionEvent;
-import org.springframework.security.test.context.support.WithUserDetails;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.client.RestTestClient;
-import sysc4806.project.accounts.Account;
-import sysc4806.project.accounts.AccountRepository;
 import sysc4806.project.survey.Survey;
 import sysc4806.project.survey.SurveyRepository;
 import sysc4806.project.survey.questions.MultipleChoiceQuestion;
@@ -32,8 +26,6 @@ import static org.mockito.Mockito.when;
 
 @SpringBootTest
 @AutoConfigureRestTestClient
-@AutoConfigureMockMvc
-@WithUserDetails(value = "testuser", setupBefore = TestExecutionEvent.TEST_EXECUTION)
 public class MetricsControllerTest {
 
     @Autowired
@@ -42,25 +34,6 @@ public class MetricsControllerTest {
     @MockitoBean
     private SurveyRepository repo;
 
-    @MockitoBean
-    private AccountRepository accountRepo;
-
-    private final String testUsername = "testuser";
-    private final String testPassword = "{id}testpassword";
-
-    @BeforeEach
-    void setup() {
-        Account account = new Account();
-        account.setId(1);
-        account.setUsername(testUsername);
-        account.setPassword(testPassword);
-        account.addToOwnedSurveys(createSurveyWithResponse());
-
-        when(accountRepo.findByUsername(testUsername)).thenReturn(Optional.of(account));
-        when(accountRepo.findById(1)).thenReturn(Optional.of(account));
-        when(repo.findById(any())).thenReturn(Optional.of(createSurveyWithResponse()));
-    }
-
 
     @Test
     void testMetrics() {
@@ -68,7 +41,6 @@ public class MetricsControllerTest {
         when(repo.findById(any())).thenReturn(Optional.of(createSurveyWithResponse()));
 
         restTestClient.get().uri("/survey/1/metrics")
-                .headers(h -> h.setBasicAuth(testUsername, testPassword))
                 .exchange()
                 .expectStatus()
                 .isOk()
@@ -82,7 +54,6 @@ public class MetricsControllerTest {
 
         restTestClient.get()
                 .uri("/survey/1/metrics")
-                .headers(h -> h.setBasicAuth(testUsername, testPassword))
                 .exchange()
                 .expectStatus()
                 .isOk()
@@ -100,7 +71,6 @@ public class MetricsControllerTest {
 
         restTestClient.get()
                 .uri("/survey/1/metrics")
-                .headers(h -> h.setBasicAuth(testUsername, testPassword))
                 .exchange()
                 .expectStatus()
                 .isOk()
@@ -124,7 +94,6 @@ public class MetricsControllerTest {
 
         restTestClient.get()
                 .uri("/survey/1/metrics")
-                .headers(h -> h.setBasicAuth(testUsername, testPassword))
                 .exchange()
                 .expectStatus()
                 .isOk()
@@ -148,7 +117,6 @@ public class MetricsControllerTest {
 
         restTestClient.get()
                 .uri("/survey/1/metrics")
-                .headers(h -> h.setBasicAuth(testUsername, testPassword))
                 .exchange()
                 .expectStatus()
                 .isOk()
