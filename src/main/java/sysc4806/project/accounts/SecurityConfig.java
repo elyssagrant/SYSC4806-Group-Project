@@ -40,6 +40,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/survey").authenticated()
                         .requestMatchers(HttpMethod.GET, "/survey/owned").authenticated()
                         .requestMatchers(HttpMethod.GET, "/survey/{id}/metrics").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/survey/{id}/close").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/survey/{id}/questions").authenticated()
                         .anyRequest().permitAll() // Decided to make this permit all by default,
                 )
                 .httpBasic(Customizer.withDefaults())
