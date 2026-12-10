@@ -27,7 +27,7 @@ export default function Metrics() {
             let owned : boolean = false;
 
             for(let i = 0; i < ownedSurveys.length; i++) {
-                if(ep.getSurveyId(ownedSurveys[i]).toString() == id) {
+                if(ep.getSurveyId(ownedSurveys[i]).toString() === id) {
                     owned = true
                     if(ep.isSurveyOpen(ownedSurveys[i])) {
                         setErrorMessage("Cannot view metrics: Form must be closed before metrics can be view");
