@@ -1,4 +1,4 @@
-import {Result} from './types'
+import {Result, OwnedSurveySummary} from './types'
 
 export async function getMetrics(id: string): Promise<Result[]> {
     const response = await fetch(

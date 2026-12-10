@@ -48,15 +48,6 @@ export default function Metrics() {
             setErrorMessage("Cannot view metrics: " + err.message);
             return false;
         }
-
-
-
-        if(!owned) {
-            setErrorMessage("Cannot view metrics: You are not the owner of this survey")
-            return false;
-        }
-
-        return true;
     }
     async function generateMetrics() {
         try {
