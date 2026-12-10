@@ -1,9 +1,11 @@
 @startuml
-class Survey{
+class Survey {
 - Integer id
 - String title
 - Boolean isOpen
 - ArrayList<Question> questions
+- Instant creationDate
+- Account owner
 + Integer getId()
 + void setId(Integer id)
 + String getTitle()
@@ -13,6 +15,59 @@ class Survey{
 + ArrayList<Question> getQuestions()
 + void setQuestions(ArrayList<Question>)
 + void addQuestion(Question question)
+}
+
+class Account {
+- Integer id
+- String username
+- String password
+- ArrayList<Surveys> ownedSurveys
++ String getUsername()
++ String getPassword()
++ String getId()
++ void setId(Integer Id)
++ void addToOwnedSurveys(Survey survey)
++ void setPassword(String password)
++ void setUsername(String username)
+}
+
+class OwnedSurveySummary <<record>> {
+    + Integer id,
+    + String title, 
+    + Integer numberOfResponses, 
+    + Integer numberOfQuestions,
+    + Instant dateCreated,
+    + String open
+}
+
+class SurveySummary <<record>> {
+    + Integer id,
+    + String title, 
+    + String author
+    + Integer numberOfResponses, 
+    + Integer numberOfQuestions,
+    + Instant dateCreated,
+    + String open
+}
+
+class AccountDTO implements UserDetails {
+    - Integer id
+    - String username
+    - String password
+    + String getPassword()
+    + String getUsername()
+    + Integer getId()
+    + Collection<? extends GrantedAuthority> getAuthorities()
+}
+
+class SecurityConfig {
+    + SecurityFilterChain securityFilterChain(HttpSecurity http)
+    + PasswordEncoder passwordEncoder()
+}
+
+class AccountDetailsService implements UserDetailsService {
+    - AccountRepository accountRepo
+    + AccountDTO loadUserByUsername(String username)
 }
 
 interface Question {
@@ -85,16 +140,25 @@ class MultipleChoiceResponse {
 + void setResponse(Integer response)
 }
 
-class surveyResponseController {
-+ openNewSurvey(Integer id, Model model)
+class SurveyResponseController {
++ openNewSurvey(AccountDTO user, Integer id, Model model)
 + submitResponse(Integer id, Model model)
++ showSurveys(AccountDTO user, int pageSize, int pageNumber)
++ showOwnedSurveys(AccountDTO user, int pageSize, int pageNumber)
 }
 
-class surveyCreationController {
-+ createNewSurvey(Model model)
-+ addQuestionToSurvey(Question question, Model model)
-+ deleteSurvey(Integer id, Model model)
-+ deleteQuestion(Question question, Model model)
+class SurveyCreationController {
++ createNewSurvey(AccountDTO user, Model model)
++ addQuestionToSurvey(AccountDTO user, Question question, Model model)
++ deleteSurvey(AccountDTO user, Integer id, Model model)
++ deleteQuestion(AccountDTO user, Question question, Model model)
+}
+
+class AccountController {
+    - AccountRepository accountRepository
+    - PasswordEncoder passwordEncoder
+    + createUser(String username, String password)
+    + userExists(String username)
 }
 
 class Main {
@@ -135,9 +199,18 @@ class PieChartGenerator implements ChartGenerator{
 }
 
 Survey *-- Question
+Account o-- Survey
 TextQuestion o-- TextResponse
 NumberRangeQuestion o-- NumberRangeResponse
 MultipleChoiceQuestion o-- MultipleChoiceResponse
 HistogramGenerator o-- SurveyRepository
 PieChartGenerator o-- SurveyRepository
+
+SurveyResponseController ..> SurveySummary
+SurveyResponseController ..> OwnedSurveySummary
+SurveyResponseController ..> AccountDTO
+SurveyCreationController ..> AccountDTO
+AccountController ..> Account
+
+
 @enduml
